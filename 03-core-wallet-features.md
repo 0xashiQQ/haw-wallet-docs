@@ -16,8 +16,9 @@ Once your wallet is unlocked, HAW Wallet gives you eight focused workspaces in t
 3. Confirm with the **Hold-to-Confirm** safety control.
 4. Your browser signs the canonical transaction locally with **ML-DSA-44** and submits the single-use ticket through the Wallet Gateway.
 
-> [!NOTE]
-> **If a network hiccup happens mid-send:** HAW Wallet keeps the attempt visible in a recovery banner (`Check status` / `Dismiss`) rather than guessing. Clicking `Check status` verifies the real state on Retium RPC before clearing anything, and async status checks never wipe a newer transaction you started afterward.
+{% hint style="info" %}
+**If a network hiccup happens mid-send:** HAW Wallet keeps the attempt visible in a recovery banner (`Check status` / `Dismiss`) rather than guessing. Clicking `Check status` verifies the real state on Retium RPC before clearing anything, and async status checks never wipe a newer transaction you started afterward.
+{% endhint %}
 
 ---
 

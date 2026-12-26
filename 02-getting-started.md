@@ -13,8 +13,9 @@ HAW Wallet supports two ways to interact with the Retium network:
 | **Local Vault (Built-In WASM)** | Encrypted in your browser's IndexedDB (`retium-wallet`) | Everyday self-custody, fast ML-DSA-44 signing, multi-account management, keystore backups |
 | **Connected Wallet (Provider)** | External Retium browser extension / provider | Users who already store keys in an external wallet extension |
 
-> [!TIP]
-> You can switch between accounts or inspect public balances without leaving the app. Local Vault keys never leave your browser.
+{% hint style="success" %}
+You can switch between accounts or inspect public balances without leaving the app. Local Vault keys never leave your browser.
+{% endhint %}
 
 ---
 
@@ -44,8 +45,9 @@ On a fresh browser or after clearing site data, HAW Wallet gives you two direct 
 - Enter the password that encrypted that keystore.
 - Once unlocked, HAW Wallet automatically backfills your confirmed on-chain transactions from Retium RPC into the **Activity** tab.
 
-> [!IMPORTANT]
-> Switching tabs between recovery phrase and keystore import automatically clears any secret typed in the hidden tab so stale sensitive text is never retained in memory.
+{% hint style="warning" %}
+Switching tabs between recovery phrase and keystore import automatically clears any secret typed in the hidden tab so stale sensitive text is never retained in memory.
+{% endhint %}
 
 ---
 

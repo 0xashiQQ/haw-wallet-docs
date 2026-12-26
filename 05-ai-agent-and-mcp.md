@@ -69,8 +69,9 @@ Open the **Agent** tab in HAW Wallet and scroll to **Connect Local AI (MCP)** to
 }
 ```
 
-> [!NOTE]
-> `scripts/run-mcp-server.mjs` actively strips `RETIUM_API_KEY` and sensitive environment variables from child processes so AI runtimes never inherit gateway credentials.
+{% hint style="info" %}
+`scripts/run-mcp-server.mjs` actively strips `RETIUM_API_KEY` and sensitive environment variables from child processes so AI runtimes never inherit gateway credentials.
+{% endhint %}
 
 ---
 

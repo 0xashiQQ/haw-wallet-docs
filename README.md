@@ -8,12 +8,13 @@ coverY: 0
 
 **Your keys. Your coins. Post-quantum self-custody, Safehouse conversion, Whisk DEX, Smart Contract Studio, and read-only AI connectivity built on the Retium network.**
 
-![ML-DSA-44](https://img.shields.io/badge/Post--Quantum-ML--DSA--44%20(FIPS%20204)-FF5C1A?style=for-the-badge&labelColor=0A0D14)
-![OAuth 2.1](https://img.shields.io/badge/AI%20Gateway-OAuth%202.1%20PKCE%20S256-1D5BFF?style=for-the-badge&labelColor=0A0D14)
-![HardFinal](https://img.shields.io/badge/Testnet%20Chain%203-HardFinal%20Verified-00D65B?style=for-the-badge&labelColor=0A0D14)
+![](https://img.shields.io/badge/Post--Quantum-ML--DSA--44%20(FIPS%20204)-FF5C1A?style=for-the-badge&labelColor=0A0D14)
+![](https://img.shields.io/badge/AI%20Gateway-OAuth%202.1%20PKCE%20S256-1D5BFF?style=for-the-badge&labelColor=0A0D14)
+![](https://img.shields.io/badge/Testnet%20Chain%203-HardFinal%20Verified-00D65B?style=for-the-badge&labelColor=0A0D14)
 
-> [!NOTE]
-> **Independent Product Identity:** HAW Wallet (`HAW INFRA`) is an independent, non-custodial wallet and decentralized platform built for the **Retium** blockchain (`Chain ID 3` public testnet via `https://rpc.retium.org`). It is an independent integration, separate from Retium's native wallet tools.
+{% hint style="info" %}
+**Independent Product Identity:** HAW Wallet (`HAW INFRA`) is an independent, non-custodial wallet and decentralized platform built for the **Retium** blockchain (`Chain ID 3` public testnet via `https://rpc.retium.org`). It is an independent integration, separate from Retium's native wallet tools.
+{% endhint %}
 
 ---
 
