@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 480" width="1600" height="480" fill="none">
+  <defs>
+    <radialGradient id="glowLime" cx="82%" cy="18%" r="55%">
+      <stop offset="0%" stop-color="#B9FF3D" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#B9FF3D" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#080A0F" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowBlue" cx="18%" cy="85%" r="55%">
+      <stop offset="0%" stop-color="#5B9CFF" stop-opacity="0.24"/>
+      <stop offset="60%" stop-color="#1D5FD6" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#080A0F" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#252C36" stroke-width="1" stroke-opacity="0.55"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="480" fill="#080A0F"/>
+  <rect width="1600" height="480" fill="url(#grid)"/>
+  <rect width="1600" height="480" fill="url(#glowLime)"/>
+  <rect width="1600" height="480" fill="url(#glowBlue)"/>
+
+  <!-- Top editorial bar -->
+  <rect x="72" y="54" width="256" height="34" rx="17" fill="#10141B" stroke="#252C36"/>
+  <circle cx="94" cy="71" r="5" fill="#B9FF3D"/>
+  <text x="110" y="76" fill="#E6EBF2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" letter-spacing="1.4">HAW INFRA &bull; CHAIN ID 3</text>
+
+  <!-- Main Display Lockup -->
+  <text x="72" y="172" fill="#E6EBF2" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="68" font-weight="800" letter-spacing="-2">HAW WALLET</text>
+  <text x="72" y="242" fill="#B9FF3D" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="50" font-weight="700" letter-spacing="-1.5">Post-Quantum Self-Custody.</text>
+  <text x="72" y="294" fill="#8B96A6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="500">Local WASM Vault &bull; Crash-Safe WAL Tickets</text>
+  <text x="72" y="324" fill="#8B96A6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="500">Safehouse &amp; Whisk DEX &bull; Read-Only AI MCP</text>
+
+  <!-- Spec Pills -->
+  <rect x="72" y="362" width="198" height="42" rx="10" fill="#10141B" stroke="#B9FF3D" stroke-opacity="0.55"/>
+  <text x="171" y="388" text-anchor="middle" fill="#B9FF3D" font-family="ui-monospace, monospace" font-size="14" font-weight="700">ML-DSA-44 (FIPS 204)</text>
+
+  <rect x="286" y="362" width="236" height="42" rx="10" fill="#10141B" stroke="#5B9CFF" stroke-opacity="0.55"/>
+  <text x="404" y="388" text-anchor="middle" fill="#5B9CFF" font-family="ui-monospace, monospace" font-size="14" font-weight="700">OAuth 2.1 PKCE (S256)</text>
+
+  <rect x="538" y="362" width="206" height="42" rx="10" fill="#10141B" stroke="#2FD67B" stroke-opacity="0.55"/>
+  <text x="641" y="388" text-anchor="middle" fill="#2FD67B" font-family="ui-monospace, monospace" font-size="14" font-weight="700">HardFinal Verified</text>
+
+  <!-- Right Modular Architecture Card Graphic -->
+  <g transform="translate(1030, 58)">
+    <rect width="496" height="364" rx="20" fill="#10141B" stroke="#252C36" stroke-width="2"/>
+    <rect x="24" y="24" width="448" height="72" rx="12" fill="#080A0F" stroke="#B9FF3D" stroke-width="1.5"/>
+    <text x="44" y="54" fill="#B9FF3D" font-family="ui-monospace, monospace" font-size="12" font-weight="700">01 // BROWSER VAULT (RUST WASM)</text>
+    <text x="44" y="78" fill="#E6EBF2" font-family="system-ui, sans-serif" font-size="16" font-weight="600">PBKDF2 310k + AES-256-GCM AAD</text>
+
+    <rect x="24" y="114" width="448" height="72" rx="12" fill="#080A0F" stroke="#252C36" stroke-width="1.5"/>
+    <text x="44" y="144" fill="#2FD67B" font-family="ui-monospace, monospace" font-size="12" font-weight="700">02 // GATEWAY LEDGER (:8787)</text>
+    <text x="44" y="168" fill="#E6EBF2" font-family="system-ui, sans-serif" font-size="16" font-weight="600">Single-Use Tickets + Crash Quarantine</text>
+
+    <rect x="24" y="204" width="448" height="72" rx="12" fill="#080A0F" stroke="#5B9CFF" stroke-width="1.5"/>
+    <text x="44" y="234" fill="#5B9CFF" font-family="ui-monospace, monospace" font-size="12" font-weight="700">03 // WHISK + READ-ONLY MCP (:8790)</text>
+    <text x="44" y="258" fill="#E6EBF2" font-family="system-ui, sans-serif" font-size="16" font-weight="600">Swap, LP, Deploy &amp; 5 Scoped AI Tools</text>
+
+    <rect x="24" y="294" width="448" height="46" rx="10" fill="#131922"/>
+    <text x="44" y="322" fill="#8B96A6" font-family="ui-monospace, monospace" font-size="13">RPC: https://rpc.retium.org &bull; Channel B: LOCKED</text>
+  </g>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 420" width="1600" height="420" fill="none">
+  <defs>
+    <pattern id="grid2" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#252C36" stroke-width="1" stroke-opacity="0.5"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="420" fill="#080A0F"/>
+  <rect width="1600" height="420" fill="url(#grid2)"/>
+  <circle cx="1320" cy="90" r="260" fill="#5B9CFF" fill-opacity="0.12"/>
+  <circle cx="240" cy="340" r="220" fill="#B9FF3D" fill-opacity="0.10"/>
+
+  <text x="80" y="138" fill="#5B9CFF" font-family="ui-monospace, monospace" font-size="15" font-weight="700" letter-spacing="2">TECHNICAL SPECIFICATION &amp; ARCHITECTURE</text>
+  <text x="80" y="218" fill="#E6EBF2" font-family="system-ui, sans-serif" font-size="60" font-weight="800" letter-spacing="-1.5">Flow Like Water. Fail Closed.</text>
+  <text x="80" y="274" fill="#8B96A6" font-family="system-ui, sans-serif" font-size="24">Deterministic signing, quarantined crash recovery, and PostgreSQL RLS isolation.</text>
+
+  <rect x="80" y="318" width="150" height="6" rx="3" fill="#B9FF3D"/>
+  <rect x="242" y="318" width="90" height="6" rx="3" fill="#5B9CFF"/>
+  <rect x="344" y="318" width="48" height="6" rx="3" fill="#2FD67B"/>
+</svg>

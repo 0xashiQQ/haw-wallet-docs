@@ -1,0 +1,1234 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HAW Wallet — Docs &amp; Whitepaper</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* HAW Wallet Brand System: Obsidian Canvas x Volt Lime x Cobalt Signal */
+    :root {
+      --bg: #080a0f;
+      --bg-elev: #0c1017;
+      --bg-card: #111620;
+      --bg-code: #0a0d13;
+      --border: #222a36;
+      --border-strong: #323e50;
+      --text: #edf2f7;
+      --text-muted: #98a4b5;
+      --text-dim: #6e7b8d;
+      --accent: #b9ff3d;
+      --accent-ink: #080a0f;
+      --accent-soft: rgba(185, 255, 61, 0.12);
+      --blue: #5b9cff;
+      --blue-soft: rgba(91, 156, 255, 0.13);
+      --mint: #2fd67b;
+      --mint-soft: rgba(47, 214, 123, 0.13);
+      --amber: #f4c85b;
+      --amber-soft: rgba(244, 200, 91, 0.13);
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      --radius: 14px;
+      --font-display: "Space Grotesk", "Inter", system-ui, -apple-system, sans-serif;
+      --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+      --font-mono: "DM Mono", "JetBrains Mono", ui-monospace, monospace;
+      --sidebar-w: 280px;
+      --toc-w: 228px;
+      --header-h: 64px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f3f6fa;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-code: #ebf0f7;
+      --border: #d5dde8;
+      --border-strong: #b6c3d4;
+      --text: #0f1724;
+      --text-muted: #4b5668;
+      --text-dim: #6b7688;
+      --accent: #1d5fd6;
+      --accent-ink: #ffffff;
+      --accent-soft: rgba(29, 95, 214, 0.10);
+      --blue: #1d5fd6;
+      --blue-soft: rgba(29, 95, 214, 0.10);
+      --mint: #167943;
+      --mint-soft: rgba(22, 121, 67, 0.10);
+      --amber: #8a5600;
+      --amber-soft: rgba(138, 86, 0, 0.10);
+      --shadow: 0 14px 36px rgba(15, 23, 36, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(circle at 84% 0%, rgba(185, 255, 61, 0.07), transparent 36%),
+        radial-gradient(circle at 12% 18%, rgba(91, 156, 255, 0.07), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    html[data-theme="light"], html[data-theme="light"] body {
+      background: var(--bg);
+    }
+
+    /* Reading Progress Bar */
+    .progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, #b9ff3d, #5b9cff);
+      z-index: 60;
+      transition: width 0.1s linear;
+    }
+
+    /* Top GitBook Header */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--header-h);
+      background: color-mix(in srgb, var(--bg-elev) 86%, transparent);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      z-index: 40;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 16px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: #080a0f;
+      border: 1px solid #252c36;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 18px rgba(185, 255, 61, 0.18);
+    }
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+      letter-spacing: 0.04em;
+    }
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      max-width: 480px;
+      justify-content: flex-end;
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      max-width: 320px;
+    }
+    .search-input {
+      width: 100%;
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 34px 8px 12px;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .search-input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px var(--blue-soft);
+    }
+    .search-kbd {
+      position: absolute;
+      right: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-dim);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      pointer-events: none;
+    }
+    .icon-btn {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: border-color 0.15s, transform 0.12s;
+    }
+    .icon-btn:hover { border-color: var(--border-strong); }
+    .menu-toggle { display: none; }
+
+    /* Layout Grid */
+    .shell {
+      display: flex;
+      padding-top: var(--header-h);
+      min-height: 100vh;
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      position: fixed;
+      top: var(--header-h);
+      bottom: 0;
+      left: 0;
+      width: var(--sidebar-w);
+      background: color-mix(in srgb, var(--bg-elev) 94%, transparent);
+      border-right: 1px solid var(--border);
+      padding: 22px 14px 28px;
+      overflow-y: auto;
+      z-index: 30;
+    }
+    .nav-group { margin-bottom: 22px; }
+    .nav-group-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      padding: 0 10px 8px;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 9px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-bottom: 3px;
+      transition: all 0.14s ease;
+    }
+    .nav-item:hover {
+      background: color-mix(in srgb, var(--text) 5%, transparent);
+      color: var(--text);
+    }
+    .nav-item.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: color-mix(in srgb, var(--accent) 32%, transparent);
+      font-weight: 600;
+    }
+    .nav-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      opacity: 0.78;
+      min-width: 20px;
+    }
+
+    /* Main Reader */
+    .main {
+      margin-left: var(--sidebar-w);
+      margin-right: var(--toc-w);
+      flex: 1;
+      padding: 38px 48px 92px;
+      max-width: calc(100% - var(--sidebar-w) - var(--toc-w));
+    }
+    .doc-container {
+      max-width: 830px;
+      margin: 0 auto;
+    }
+    .doc-page[hidden] { display: none; }
+
+    /* Right Outline */
+    .toc-rail {
+      position: fixed;
+      top: var(--header-h);
+      right: 0;
+      bottom: 0;
+      width: var(--toc-w);
+      padding: 30px 18px;
+      overflow-y: auto;
+      border-left: 1px solid var(--border);
+    }
+    .toc-title {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+    }
+    .toc-link {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 5px 0 5px 11px;
+      border-left: 2px solid transparent;
+      transition: color 0.14s, border-color 0.14s;
+    }
+    .toc-link:hover, .toc-link.active {
+      color: var(--accent);
+      border-left-color: var(--accent);
+    }
+
+    /* Editorial Typography & Cards */
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--blue);
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin: 0 0 14px;
+      font-weight: 700;
+    }
+    .lead {
+      font-size: 16.5px;
+      color: var(--text-muted);
+      margin: 0 0 26px;
+      line-height: 1.68;
+    }
+    h2 {
+      font-family: var(--font-display);
+      font-size: 21px;
+      letter-spacing: -0.02em;
+      margin: 36px 0 14px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 {
+      font-family: var(--font-display);
+      font-size: 16px;
+      margin: 22px 0 8px;
+      color: var(--text);
+    }
+    p { margin: 0 0 14px; color: var(--text-muted); }
+    strong { color: var(--text); }
+    ul, ol { margin: 0 0 16px; padding-left: 20px; color: var(--text-muted); }
+    li { margin-bottom: 7px; }
+    code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      background: var(--bg-code);
+      color: var(--text);
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .hero-banner {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 92% 12%, rgba(185, 255, 61, 0.16), transparent 44%),
+        radial-gradient(circle at 8% 92%, rgba(91, 156, 255, 0.14), transparent 46%),
+        var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 30px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+    }
+    html[data-theme="light"] .hero-banner {
+      background:
+        radial-gradient(circle at 92% 12%, rgba(185, 255, 61, 0.25), transparent 44%),
+        radial-gradient(circle at 8% 92%, rgba(29, 95, 214, 0.10), transparent 46%),
+        var(--bg-card);
+    }
+    .hero-highlight {
+      color: var(--accent);
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .badge.live { color: var(--mint); background: var(--mint-soft); border-color: color-mix(in srgb, var(--mint) 36%, transparent); }
+    .badge.pq { color: var(--accent-ink); background: #b9ff3d; border-color: #b9ff3d; font-weight: 500; }
+    html[data-theme="light"] .badge.pq { color: #0f1724; }
+    .badge.cobalt { color: var(--blue); background: var(--blue-soft); border-color: color-mix(in srgb, var(--blue) 36%, transparent); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 18px 0 26px;
+    }
+    @media (max-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+    .card-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 7px;
+    }
+    html[data-theme="light"] .card-kicker { color: #2f6b00; }
+    .card h4 {
+      font-family: var(--font-display);
+      margin: 0 0 6px;
+      font-size: 15.5px;
+      color: var(--text);
+    }
+    .card p { font-size: 13.5px; margin: 0; }
+
+    /* Callouts */
+    .callout {
+      border-radius: var(--radius);
+      padding: 15px 18px;
+      margin: 18px 0;
+      border: 1px solid var(--border);
+      border-left-width: 4px;
+      font-size: 14px;
+    }
+    .callout-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 5px;
+    }
+    .callout.note { background: var(--blue-soft); border-color: color-mix(in srgb, var(--blue) 35%, transparent); border-left-color: var(--blue); }
+    .callout.note .callout-title { color: var(--blue); }
+    .callout.tip { background: var(--mint-soft); border-color: color-mix(in srgb, var(--mint) 35%, transparent); border-left-color: var(--mint); }
+    .callout.tip .callout-title { color: var(--mint); }
+    .callout.warn { background: var(--amber-soft); border-color: color-mix(in srgb, var(--amber) 35%, transparent); border-left-color: var(--amber); }
+    .callout.warn .callout-title { color: var(--amber); }
+    .callout p { margin: 0; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0 24px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-card);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 15px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      background: var(--bg-elev);
+    }
+    tr:last-child td { border-bottom: none; }
+    td { color: var(--text-muted); }
+
+    /* Code Blocks */
+    .code-block {
+      position: relative;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin: 14px 0 22px;
+      overflow: hidden;
+    }
+    .code-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+    .copy-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 9px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      cursor: pointer;
+    }
+    .copy-btn:hover { color: var(--text); border-color: var(--border-strong); }
+    pre {
+      margin: 0;
+      padding: 15px 16px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.58;
+      color: var(--text);
+    }
+
+    /* SVG Diagram Frames */
+    .diagram-box {
+      background: #0b0e14;
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 18px;
+      margin: 18px 0 24px;
+      overflow-x: auto;
+      box-shadow: var(--shadow);
+    }
+    .diagram-caption {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #8b96a6;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    /* Pager */
+    .pager {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .pager-btn {
+      flex: 1;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 16px;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s, transform 0.12s;
+    }
+    .pager-btn.next { text-align: right; }
+    .pager-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .pager-dir {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-bottom: 3px;
+    }
+    .pager-name { font-family: var(--font-display); font-weight: 600; font-size: 14.5px; }
+
+    .search-status {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    html[data-theme="light"] .search-status { color: var(--blue); }
+
+    @media (max-width: 1100px) {
+      .toc-rail { display: none; }
+      .main { margin-right: 0; max-width: calc(100% - var(--sidebar-w)); }
+    }
+    @media (max-width: 820px) {
+      .menu-toggle { display: inline-flex; }
+      .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+        box-shadow: var(--shadow);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .main {
+        margin-left: 0;
+        max-width: 100%;
+        padding: 24px 18px 64px;
+      }
+      .search-kbd { display: none; }
+    }
+    @media print {
+      .topbar, .sidebar, .toc-rail, .pager, .progress-bar { display: none !important; }
+      .main { margin: 0 !important; max-width: 100% !important; padding: 0 !important; }
+      .doc-page[hidden] { display: block !important; page-break-before: always; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <button class="icon-btn menu-toggle" id="menuToggle" type="button">Menu</button>
+      <div class="brand" id="brandHome">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 128 128" fill="none">
+            <path d="M28 24H46V54H82V24H100V104H82V72H46V104H28V24Z" fill="#B9FF3D"/>
+            <circle cx="100" cy="24" r="9" fill="#5B9CFF"/>
+          </svg>
+        </span>
+        <span>HAW WALLET</span>
+        <span class="brand-tag">DOCS + WHITEPAPER</span>
+      </div>
+    </div>
+    <div class="topbar-controls">
+      <div class="search-wrap">
+        <input class="search-input" id="searchInput" type="search" placeholder="Search docs, features, security..." aria-label="Search documentation" />
+        <span class="search-kbd">/</span>
+      </div>
+      <button class="icon-btn" id="themeToggle" type="button">Light mode</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Documentation chapters">
+      <div class="nav-group">
+        <div class="nav-group-label">Overview &amp; Thesis</div>
+        <button class="nav-item active" data-page="overview" type="button"><span class="nav-num">00</span>Welcome to HAW Wallet</button>
+        <button class="nav-item" data-page="whitepaper" type="button"><span class="nav-num">01</span>Whitepaper</button>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Product Guide</div>
+        <button class="nav-item" data-page="getting-started" type="button"><span class="nav-num">02</span>Getting Started &amp; Vault</button>
+        <button class="nav-item" data-page="core-features" type="button"><span class="nav-num">03</span>Wallet, Safehouse &amp; Contracts</button>
+        <button class="nav-item" data-page="whisk" type="button"><span class="nav-num">04</span>Whisk Market &amp; Launchpad</button>
+        <button class="nav-item" data-page="ai-mcp" type="button"><span class="nav-num">05</span>AI Agent &amp; Read-Only MCP</button>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Deep Dive</div>
+        <button class="nav-item" data-page="architecture" type="button"><span class="nav-num">06</span>Security &amp; Architecture</button>
+        <button class="nav-item" data-page="faq" type="button"><span class="nav-num">07</span>FAQ &amp; Roadmap</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="doc-container">
+        <div class="search-status" id="searchStatus" hidden></div>
+
+        <!-- PAGE 00: OVERVIEW -->
+        <article class="doc-page" id="page-overview" data-title="Welcome to HAW Wallet">
+          <div class="hero-banner">
+            <div class="eyebrow">HAW INFRA &bull; BUILT ON RETIUM (CHAIN ID 3)</div>
+            <h1>Your Keys. Your Coins. <span class="hero-highlight">Post-Quantum</span> Self-Custody + DEX + AI.</h1>
+            <p class="lead">HAW Wallet is an independent, non-custodial Web3 wallet, Safehouse converter, Whisk DEX terminal, WebAssembly contract studio, and OAuth 2.1 AI gateway engineered for the Retium blockchain.</p>
+            <div class="badge-row">
+              <span class="badge pq">ML-DSA-44 (FIPS 204)</span>
+              <span class="badge cobalt">OAuth 2.1 PKCE (S256)</span>
+              <span class="badge">PBKDF2 310k + AES-256-GCM AAD</span>
+              <span class="badge">Crash-Safe WAL Ledger</span>
+              <span class="badge live">Testnet HardFinal Verified</span>
+            </div>
+          </div>
+
+          <h2 id="ov-why">Why People Use HAW Wallet</h2>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-kicker">01 &bull; Post-Quantum Local Vault</div>
+              <h4>Keys Never Leave Your Browser</h4>
+              <p>Create 12/24-word wallets or restore encrypted <code>retium.keystore.v1</code> files. Signing runs inside Rust-to-WASM with zero server key custody.</p>
+            </div>
+            <div class="card">
+              <div class="card-kicker">02 &bull; Zero Double-Spend Guessing</div>
+              <h4>Crash-Safe Ticket Ledger</h4>
+              <p>Two-phase tickets and quarantine states protect you if Wi-Fi drops mid-send, so you verify real <code>HardFinal</code> receipts instead of guessing.</p>
+            </div>
+            <div class="card">
+              <div class="card-kicker">03 &bull; All-In-One On-Chain Desk</div>
+              <h4>Transfer, Safehouse, Whisk &amp; Deploy</h4>
+              <p>Send <code>RTM</code>, convert <code>RTM &lt;-&gt; RTD</code>, swap and lock LP on Whisk DEX, or deploy compiled <code>.wasm</code> smart contracts from one app.</p>
+            </div>
+            <div class="card">
+              <div class="card-kicker">04 &bull; Read-Only AI Co-Pilot</div>
+              <h4>Ask Your Wallet Safely</h4>
+              <p>Connect Claude, Cursor, OpenCode, or ChatGPT via MCP and OAuth 2.1 PKCE to query balances and quotes while spending stays locked off.</p>
+            </div>
+          </div>
+
+          <h2 id="ov-map">System Map at a Glance</h2>
+          <div class="diagram-box">
+            <svg viewBox="0 0 820 264" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HAW Wallet architecture flow diagram">
+              <defs>
+                <marker id="arrowLime" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#b9ff3d"/>
+                </marker>
+                <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#5b9cff"/>
+                </marker>
+              </defs>
+              <rect x="16" y="24" width="222" height="92" rx="12" fill="#111620" stroke="#b9ff3d" stroke-width="1.6"/>
+              <text x="32" y="52" fill="#b9ff3d" font-family="DM Mono, monospace" font-size="11" font-weight="500">BROWSER TRUST BOUNDARY</text>
+              <text x="32" y="75" fill="#edf2f7" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">Local Vault + Rust WASM</text>
+              <text x="32" y="96" fill="#98a4b5" font-family="DM Mono, monospace" font-size="11">ML-DSA-44 &bull; PBKDF2 310k &bull; GCM</text>
+
+              <rect x="296" y="24" width="222" height="92" rx="12" fill="#111620" stroke="#323e50" stroke-width="1.4"/>
+              <text x="312" y="52" fill="#2fd67b" font-family="DM Mono, monospace" font-size="11" font-weight="500">WALLET GATEWAY (:8787)</text>
+              <text x="312" y="75" fill="#edf2f7" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">Tickets &amp; Recovery WAL</text>
+              <text x="312" y="96" fill="#98a4b5" font-family="DM Mono, monospace" font-size="11">Single-use tickets &bull; SQLite/PG</text>
+
+              <rect x="576" y="84" width="228" height="92" rx="12" fill="#111620" stroke="#2fd67b" stroke-width="1.6"/>
+              <text x="592" y="112" fill="#2fd67b" font-family="DM Mono, monospace" font-size="11" font-weight="500">SOURCE OF TRUTH</text>
+              <text x="592" y="135" fill="#edf2f7" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">Retium RPC (Chain ID 3)</text>
+              <text x="592" y="156" fill="#98a4b5" font-family="DM Mono, monospace" font-size="11">HardFinal &bull; Safehouse &bull; Whisk</text>
+
+              <rect x="16" y="150" width="222" height="88" rx="12" fill="#111620" stroke="#5b9cff" stroke-width="1.4"/>
+              <text x="32" y="178" fill="#5b9cff" font-family="DM Mono, monospace" font-size="11" font-weight="500">EXTERNAL AI CLIENTS</text>
+              <text x="32" y="200" fill="#edf2f7" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">Claude / Cursor / OpenCode</text>
+              <text x="32" y="220" fill="#98a4b5" font-family="DM Mono, monospace" font-size="11">Stdio or Streamable HTTP</text>
+
+              <rect x="296" y="150" width="222" height="88" rx="12" fill="#111620" stroke="#5b9cff" stroke-opacity="0.6" stroke-width="1.4"/>
+              <text x="312" y="178" fill="#5b9cff" font-family="DM Mono, monospace" font-size="11" font-weight="500">MCP + AGENT (:8788 / :8790)</text>
+              <text x="312" y="200" fill="#edf2f7" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">OAuth 2.1 Read-Only Proxy</text>
+              <text x="312" y="220" fill="#98a4b5" font-family="DM Mono, monospace" font-size="11">writesEnabled: false (5 tools)</text>
+
+              <line x1="238" y1="70" x2="294" y2="70" stroke="#b9ff3d" stroke-width="2" marker-end="url(#arrowLime)"/>
+              <line x1="518" y1="78" x2="574" y2="112" stroke="#b9ff3d" stroke-width="2" marker-end="url(#arrowLime)"/>
+              <line x1="238" y1="194" x2="294" y2="194" stroke="#5b9cff" stroke-width="2" marker-end="url(#arrowBlue)"/>
+              <line x1="518" y1="186" x2="574" y2="148" stroke="#5b9cff" stroke-width="2" marker-end="url(#arrowBlue)"/>
+            </svg>
+            <div class="diagram-caption">Figure 1: Strict separation between browser-local ML-DSA-44 signing, durable gateway routing, and read-only AI queries.</div>
+          </div>
+
+          <div class="callout note">
+            <div class="callout-title">Independent Product Notice</div>
+            <p>HAW Wallet (<code>HAW INFRA</code>) is an independent integration built for the Retium blockchain (<code>https://rpc.retium.org</code>, Chain ID 3 testnet). It is separate from Retium's native wallet tools.</p>
+          </div>
+        </article>
+
+        <!-- PAGE 01: WHITEPAPER -->
+        <article class="doc-page" id="page-whitepaper" data-title="Whitepaper" hidden>
+          <div class="eyebrow">01 &bull; TECHNICAL WHITEPAPER (TESTNET EDITION)</div>
+          <h1>HAW Wallet Whitepaper</h1>
+          <p class="lead">Post-quantum self-custody, crash-safe transaction durability, decentralized liquidity, and zero-key AI interoperability on the Retium network.</p>
+
+          <h2 id="wp-abstract">1. Executive Summary</h2>
+          <p>Conventional wallets fail users in three places: elliptic-curve signatures exposed to quantum risk, fragile transaction broadcasting that risks double-spends on network drops, and AI integrations that either demand raw private keys or stay disconnected from real portfolio data.</p>
+          <p><strong>HAW Wallet</strong> unifies a browser-side Rust/WASM cryptographic core, a durable two-phase execution ledger, native Safehouse &amp; Whisk DEX tooling, a smart contract studio, and an OAuth 2.1 Model Context Protocol (MCP) read gateway under one design principle: <strong>flow like water for everyday users, fail closed on every security boundary</strong>.</p>
+
+          <h2 id="wp-pillars">2. Four Architectural Pillars</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Pillar</th><th>Mechanism</th><th>User Benefit</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>1. Post-Quantum Custody</strong></td><td><strong>ML-DSA-44</strong> (FIPS 204) in Rust/WASM + IndexedDB AES-256-GCM (<code>PBKDF2 310,000</code> rounds + address AAD)</td><td>Private keys stay local in your browser and resist future quantum signature attacks</td></tr>
+                <tr><td><strong>2. Durable Tickets</strong></td><td>Two-phase <code>PREPARED -&gt; SUBMITTING -&gt; SETTLED / RECOVERY_REQUIRED</code> state machine</td><td>Internet drops never cause accidental duplicate sends or silent nonce collisions</td></tr>
+                <tr><td><strong>3. Full On-Chain Suite</strong></td><td>Native <code>RTM</code>, Safehouse <code>RTD</code>, Whisk Swap/LP/Lock/Launch, and <code>.wasm</code> Contract Studio</td><td>Zero app-hopping between transfers, stable conversion, DEX liquidity, and deployment</td></tr>
+                <tr><td><strong>4. Read-Only AI MCP</strong></td><td>5 scoped MCP tools over stdio &amp; OAuth 2.1 PKCE (<code>S256</code>) HTTP with <code>Channel B</code> locked off</td><td>Ask Claude, Cursor, or OpenCode about balances and quotes with zero spending risk</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="wp-durability">3. Crash-Safe Transaction Lifecycle</h2>
+          <p>Every outbound write uses a single-use ticket and canonical submission fingerprint. If the network connection drops before Retium RPC returns an authoritative <code>tx_id</code>, the gateway quarantines that attempt as <code>RECOVERY_REQUIRED</code> and blocks silent expiration cleanup until verified.</p>
+          <div class="diagram-box">
+            <svg viewBox="0 0 800 175" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Transaction durability state diagram">
+              <defs>
+                <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#b9ff3d"/>
+                </marker>
+              </defs>
+              <rect x="14" y="42" width="150" height="62" rx="10" fill="#111620" stroke="#323e50"/>
+              <text x="89" y="69" text-anchor="middle" fill="#edf2f7" font-family="DM Mono, monospace" font-size="12" font-weight="500">1. PREPARED</text>
+              <text x="89" y="88" text-anchor="middle" fill="#98a4b5" font-family="Inter, sans-serif" font-size="11">Ticket locked in WAL</text>
+
+              <rect x="206" y="42" width="160" height="62" rx="10" fill="#111620" stroke="#b9ff3d"/>
+              <text x="286" y="69" text-anchor="middle" fill="#b9ff3d" font-family="DM Mono, monospace" font-size="12" font-weight="500">2. LOCAL SIGN</text>
+              <text x="286" y="88" text-anchor="middle" fill="#98a4b5" font-family="Inter, sans-serif" font-size="11">ML-DSA-44 in WASM</text>
+
+              <rect x="408" y="42" width="160" height="62" rx="10" fill="#111620" stroke="#5b9cff"/>
+              <text x="488" y="69" text-anchor="middle" fill="#5b9cff" font-family="DM Mono, monospace" font-size="12" font-weight="500">3. SUBMITTING</text>
+              <text x="488" y="88" text-anchor="middle" fill="#98a4b5" font-family="Inter, sans-serif" font-size="11">Broadcast to Retium RPC</text>
+
+              <rect x="614" y="14" width="172" height="52" rx="10" fill="#111620" stroke="#2fd67b"/>
+              <text x="700" y="38" text-anchor="middle" fill="#2fd67b" font-family="DM Mono, monospace" font-size="12" font-weight="500">HardFinal (SETTLED)</text>
+              <text x="700" y="54" text-anchor="middle" fill="#98a4b5" font-family="Inter, sans-serif" font-size="11">Verified on-chain proof</text>
+
+              <rect x="614" y="88" width="172" height="56" rx="10" fill="#111620" stroke="#f4c85b"/>
+              <text x="700" y="113" text-anchor="middle" fill="#f4c85b" font-family="DM Mono, monospace" font-size="12" font-weight="500">RECOVERY_REQUIRED</text>
+              <text x="700" y="131" text-anchor="middle" fill="#98a4b5" font-family="Inter, sans-serif" font-size="11">Quarantined &bull; No auto-expire</text>
+
+              <line x1="164" y1="73" x2="204" y2="73" stroke="#b9ff3d" stroke-width="1.8" marker-end="url(#arr2)"/>
+              <line x1="366" y1="73" x2="406" y2="73" stroke="#b9ff3d" stroke-width="1.8" marker-end="url(#arr2)"/>
+              <line x1="568" y1="62" x2="612" y2="42" stroke="#b9ff3d" stroke-width="1.8" marker-end="url(#arr2)"/>
+              <line x1="568" y1="84" x2="612" y2="112" stroke="#b9ff3d" stroke-width="1.8" marker-end="url(#arr2)"/>
+            </svg>
+            <div class="diagram-caption">Figure 2: Two-phase execution with fail-closed quarantine on unattributed timeouts.</div>
+          </div>
+
+          <h2 id="wp-economics">4. Safehouse, Whisk &amp; Fee Transparency</h2>
+          <ul>
+            <li><strong>Native Precision:</strong> <code>RTM</code> and <code>RTD</code> operate at <code>18</code> decimal places (atomic units), with fixed testnet fee tiers from <code>0.01 RTM</code> to <code>0.50 RTM</code> (or <code>1.5x</code> in <code>RTD</code> on Safehouse).</li>
+            <li><strong>Safehouse Fixed Reference:</strong> Testnet protocol conversion uses a fixed <code>1 RTM = $1.00</code> reference fee schedule (<code>0.05 RTM</code> for <code>RTM -&gt; RTD</code>; <code>0.075 RTD</code> for <code>RTD -&gt; RTM</code>).</li>
+            <li><strong>Contract Deployment Floor:</strong> Both the gateway <code>/api/gas/estimate</code> endpoint and the UI enforce a <code>0.50 RTM</code> (<code>500,000,000,000,000,000</code> atomic) deployment floor.</li>
+          </ul>
+        </article>
+
+        <!-- PAGE 02: GETTING STARTED -->
+        <article class="doc-page" id="page-getting-started" data-title="Getting Started & Vault Setup" hidden>
+          <div class="eyebrow">02 &bull; USER GUIDE</div>
+          <h1>Getting Started &amp; Vault Setup</h1>
+          <p class="lead">Set up a fresh post-quantum wallet or restore an encrypted backup in seconds without trusting any remote key server.</p>
+
+          <h2 id="gs-modes">1. Local Vault vs. Connected Wallet</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Mode</th><th>Key Location</th><th>Best Used When</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Local Vault (WASM)</strong></td><td>Encrypted in browser IndexedDB (<code>retium-wallet</code>)</td><td>You want built-in 12/24-word self-custody, multi-account switching, and <code>retium.keystore.v1</code> backups</td></tr>
+                <tr><td><strong>Connected Wallet</strong></td><td>External Retium extension / provider</td><td>You already manage keys inside an external browser provider popup</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="gs-create">2. Create a New Wallet</h2>
+          <ol>
+            <li>Open HAW Wallet and click <strong>Create new wallet</strong>.</li>
+            <li>Choose a <strong>12-word</strong> or <strong>24-word</strong> BIP-39 English recovery phrase and write it down offline.</li>
+            <li>Choose a strong password (used by <code>PBKDF2-SHA256</code> with <code>310,000</code> iterations to derive your <code>AES-256-GCM</code> key).</li>
+            <li>Your <code>rete...</code> address is generated directly inside Rust/WASM and ready to receive funds.</li>
+          </ol>
+
+          <h2 id="gs-restore">3. Direct Restore on Fresh Browsers</h2>
+          <p>You do not need to create a dummy wallet first on a new browser. Onboarding supports both direct import options:</p>
+          <ul>
+            <li><strong>Recovery Phrase / Seed:</strong> Paste a 12-word mnemonic, 24-word mnemonic, or 64-character hex seed and set a new local password.</li>
+            <li><strong>Restore Keystore (<code>retium.keystore.v1</code>):</strong> Upload or paste your exported JSON keystore and enter its encryption password. Switching between tabs clears any typed secret in the hidden tab automatically.</li>
+          </ul>
+
+          <div class="callout tip">
+            <div class="callout-title">Automatic History Backfill</div>
+            <p>As soon as a keystore restores on a new browser, HAW Wallet queries Retium RPC and backfills your confirmed on-chain transactions into the <strong>Activity</strong> tab automatically, deduplicated by <code>tx_id</code>.</p>
+          </div>
+
+          <h2 id="gs-lock">4. Auto-Lock &amp; Multi-Tab Safety</h2>
+          <ul>
+            <li><strong>5-Minute Idle Lock:</strong> Frees the WASM <code>WalletKey</code> pointer (<code>key.free()</code>) and clears transient buffers automatically after inactivity.</li>
+            <li><strong>Cross-Tab Sync:</strong> Locking one browser tab locks all open tabs on the same origin via <code>BroadcastChannel</code> and cancels stale in-flight signing handles.</li>
+          </ul>
+        </article>
+
+        <!-- PAGE 03: CORE FEATURES -->
+        <article class="doc-page" id="page-core-features" data-title="Wallet, Safehouse & Contracts" hidden>
+          <div class="eyebrow">03 &bull; USER GUIDE</div>
+          <h1>Wallet, Safehouse &amp; Contracts</h1>
+          <p class="lead">Everything you can do across the core tabs: sending assets, inspecting transactions, converting RTM/RTD, and deploying smart contracts.</p>
+
+          <h2 id="cf-send">1. Wallet: Balances, Send &amp; Receive</h2>
+          <ul>
+            <li><strong>Balances:</strong> Live native <code>RTM</code>, <code>RTD</code>, and RCP-20 contract token holdings.</li>
+            <li><strong>Receive:</strong> Canonical <code>rete...</code> address copy and clean address-only QR code (no custom URI quirks).</li>
+            <li><strong>Hold-to-Confirm Send:</strong> Prepares a gateway ticket, computes exact <strong>MAX</strong> minus gas, requires Hold-to-Confirm, signs in WASM, and tracks finality.</li>
+            <li><strong>Safe Status Banner:</strong> If a submission stalls, click <code>Check status</code> or <code>Dismiss</code>; async status checks verify the matching transaction locator and never wipe a newer send you started.</li>
+          </ul>
+
+          <h2 id="cf-verify">2. Activity &amp; Verify Inspector</h2>
+          <p>Paste any <code>tx_id</code> in the <strong>Verify</strong> tab to see live consensus finality directly from Retium RPC:</p>
+          <ul>
+            <li><code>HardFinal</code> / <code>SoftFinal</code>: Confirmed on-chain settlement.</li>
+            <li><code>Pending</code>: In-flight transaction awaiting block finality.</li>
+            <li><code>Rejected</code>: Contract execution failed (nonce consumed and gas paid).</li>
+            <li><code>Voided</code>: Superseded or dropped before execution (zero gas paid).</li>
+          </ul>
+
+          <h2 id="cf-convert">3. Convert (Safehouse <code>RTM &lt;-&gt; RTD</code>)</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Conversion Direction</th><th>Fee Currency</th><th>Fixed Protocol Gas</th></tr></thead>
+              <tbody>
+                <tr><td><strong>RTM &rarr; RTD</strong></td><td><code>RTM</code></td><td><code>0.05 RTM</code> (<code>50,000,000,000,000,000</code> atomic)</td></tr>
+                <tr><td><strong>RTD &rarr; RTM</strong></td><td><code>RTD</code></td><td><code>0.075 RTD</code> (<code>75,000,000,000,000,000</code> atomic)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="cf-contracts">4. Contracts Studio (Call &amp; Deploy)</h2>
+          <ul>
+            <li><strong>Call Contract:</strong> Invoke read-only queries or signed state-changing calls on any deployed Retium contract ID.</li>
+            <li><strong>Deploy WASM:</strong> Upload a compiled <code>.wasm</code> binary plus optional JSON metadata (capped at <code>8,192 bytes</code> metadata / <code>16 KiB</code> signed payload) with a guaranteed <code>0.50 RTM</code> deploy fee floor and live <code>contract_id</code> + <code>code_hash</code> receipt upon <code>HardFinal</code>.</li>
+          </ul>
+        </article>
+
+        <!-- PAGE 04: WHISK MARKET -->
+        <article class="doc-page" id="page-whisk" data-title="Whisk Market & Launchpad" hidden>
+          <div class="eyebrow">04 &bull; DEX &amp; LIQUIDITY</div>
+          <h1>Whisk Market &amp; Launchpad</h1>
+          <p class="lead">Trade tokens, provide and lock liquidity, deploy permissionless pools, launch V2 tokens, and inspect claimable rewards inside one interface.</p>
+
+          <h2 id="wk-tabs">1. Six Integrated Sectors</h2>
+          <div class="grid-2">
+            <div class="card"><div class="card-kicker">Sector 01</div><h4>Swap</h4><p>Instant quotes across Standard and V2 pools with strict <code>minimumReceived</code> slippage bounds (<code>0.50 RTM</code> gas).</p></div>
+            <div class="card"><div class="card-kicker">Sector 02</div><h4>Market</h4><p>Explore live pools, reserves, prices, and pool-level activity across Standard and V2 pairs.</p></div>
+            <div class="card"><div class="card-kicker">Sector 03</div><h4>Liquidity + Lock LP</h4><p>Two-step <code>Approve (0.01 RTM)</code> + <code>Add Liquidity (0.50 RTM)</code>, proportional removal, and timed <code>Lock LP</code>.</p></div>
+            <div class="card"><div class="card-kicker">Sector 04-06</div><h4>Deploy, Launch &amp; Claims</h4><p>Create pools, launch V2 holder-reward tokens, and check fee credit, V2 holder due, and Community NFT claims.</p></div>
+          </div>
+
+          <h2 id="wk-perf">2. Burst-Safe Gas Estimation</h2>
+          <p>Moving rapidly across Swap, Liquidity, Claims, and Contracts coalesces duplicate in-flight <code>/api/gas/estimate</code> calls and caches estimates for <code>5 seconds</code> (backed by a <code>300 req / 60s</code> proxy rate limit), eliminating accidental <code>429</code> interruptions.</p>
+
+          <h2 id="wk-claims">3. Honest Claims Behavior</h2>
+          <ul>
+            <li><strong>General Fee Credit &amp; Community NFTs:</strong> Queries protocol credit and NFT IDs directly from RPC.</li>
+            <li><strong>V2 Holder Due:</strong> Available specifically for V2 Launchpad tokens; querying a standard pool token cleanly displays the RPC validation state and keeps Claim disabled rather than throwing broken errors.</li>
+          </ul>
+        </article>
+
+        <!-- PAGE 05: AI AGENT & MCP -->
+        <article class="doc-page" id="page-ai-mcp" data-title="AI Agent & Read-Only MCP" hidden>
+          <div class="eyebrow">05 &bull; AI CONNECTIVITY</div>
+          <h1>AI Agent &amp; Read-Only MCP</h1>
+          <p class="lead">Let Claude, Cursor, OpenCode, or ChatGPT read your wallet balances, token holdings, Whisk quotes, and transaction status without ever holding signing keys.</p>
+
+          <h2 id="ai-tools">1. Five Scoped Read-Only Tools</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>MCP Tool</th><th>Required Scope</th><th>Purpose</th></tr></thead>
+              <tbody>
+                <tr><td><code>wallet_balance</code></td><td><code>wallet:read</code></td><td>Returns <code>RTM</code> / <code>RTD</code> balance and nonce for the authorized address</td></tr>
+                <tr><td><code>token_holdings</code></td><td><code>tokens:read</code></td><td>Lists RCP-20 token holdings for the pinned address</td></tr>
+                <tr><td><code>whisk_pools</code></td><td><code>market:read</code></td><td>Fetches live Standard and V2 Whisk DEX pools</td></tr>
+                <tr><td><code>quote_preview</code></td><td><code>market:read</code></td><td>Computes deterministic swap output and slippage preview</td></tr>
+                <tr><td><code>transaction_status</code></td><td><code>wallet:read</code></td><td>Looks up authoritative finality or quarantine recovery state</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="ai-configs">2. One-Click Client Setup</h2>
+          <p>Inside the wallet's <strong>Agent</strong> tab under <strong>Connect Local AI (MCP)</strong>, copy pre-filled configs for Claude Desktop/Cursor or OpenCode CLI (never containing passwords, seeds, or <code>RETIUM_API_KEY</code>):</p>
+
+          <div class="code-block">
+            <div class="code-head"><span>opencode.json (OpenCode CLI)</span><button class="copy-btn" type="button" data-copy="opencode-snippet">Copy</button></div>
+            <pre id="opencode-snippet">{
+  "mcp": {
+    "servers": {
+      "retium-wallet": {
+        "type": "local",
+        "command": ["node", "&lt;path-to-retium-agent-isolated&gt;/scripts/run-mcp-server.mjs"],
+        "environment": {
+          "RETIUM_LIVE_READ_ENABLED": "true",
+          "RETIUM_GATEWAY_CAPABILITY_URL": "http://127.0.0.1:8788",
+          "RETIUM_GATEWAY_ORIGIN": "http://localhost:5173",
+          "RETIUM_WALLET_ADDRESS": "rete&lt;your-address&gt;"
+        }
+      }
+    }
+  }
+}</pre>
+          </div>
+
+          <h2 id="ai-oauth">3. OAuth 2.1 + PKCE Streamable HTTP (<code>:8790/mcp</code>)</h2>
+          <ul>
+            <li><strong>Discovery Endpoints:</strong> <code>/.well-known/oauth-protected-resource</code> (RFC 9728) and <code>/.well-known/oauth-authorization-server</code> (RFC 8414).</li>
+            <li><strong>PKCE S256 &amp; Audience Binding:</strong> <code>POST /oauth/register</code>, <code>GET /oauth/authorize</code>, <code>POST /oauth/authorize/approve</code>, <code>POST /oauth/token</code>, <code>POST /oauth/revoke</code>, and <code>/oauth/sessions*</code> session management.</li>
+            <li><strong>Fail-Closed Channel B Boundary:</strong> <code>writesEnabled</code> stays <code>false</code> and <code>/api/agent/execute</code> returns <code>403 APPROVAL_PROOF_REQUIRED</code> until upstream <code>D5</code> recovery primitives exist.</li>
+          </ul>
+        </article>
+
+        <!-- PAGE 06: SECURITY & ARCHITECTURE -->
+        <article class="doc-page" id="page-architecture" data-title="Security & System Architecture" hidden>
+          <div class="eyebrow">06 &bull; ENGINEERING DEEP DIVE</div>
+          <h1>Security &amp; System Architecture</h1>
+          <p class="lead">Every boundary is built fail-closed: browser-side cryptography, SQLite WAL crash durability, PostgreSQL RLS tenant isolation, and bounded HTTP guards.</p>
+
+          <h2 id="sec-three-db">1. Three-Domain Isolation (<code>ADR-001</code> &amp; <code>ADR-001a</code>)</h2>
+          <div class="diagram-box">
+            <svg viewBox="0 0 820 210" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-domain PostgreSQL isolation diagram">
+              <rect x="18" y="24" width="244" height="156" rx="12" fill="#111620" stroke="#b9ff3d" stroke-width="1.5"/>
+              <text x="34" y="50" fill="#b9ff3d" font-family="DM Mono, monospace" font-size="11" font-weight="500">DOMAIN 1 &bull; WALLET CORE</text>
+              <text x="34" y="74" fill="#edf2f7" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">wallet_core (SQLite/PG)</text>
+              <text x="34" y="98" fill="#98a4b5" font-family="DM Mono, monospace" font-size="11">&bull; Single-use tickets</text>
+              <text x="34" y="118" fill="#98a4b5" font-family="DM Mono, monospace" font-size="11">&bull; Recovery quarantine</text>
+              <text x="34" y="138" fill="#98a4b5" font-family="DM Mono, monospace" font-size="11">&bull; Gateway sessions</text>
+              <text x="34" y="162" fill="#2fd67b" font-family="DM Mono, monospace" font-size="10">Standalone sovereignty</text>
+
+              <rect x="288" y="24" width="244" height="156" rx="12" fill="#111620" stroke="#5b9cff" stroke-width="1.5"/>
+              <text x="304" y="50" fill="#5b9cff" font-family="DM Mono, monospace" font-size="11" font-weight="500">DOMAIN 2 &bull; AGENT PLATFORM</text>
+              <text x="304" y="74" fill="#edf2f7" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">agent_domain (PG17 RLS)</text>
+              <text x="304" y="98" fill="#98a4b5" font-family="DM Mono, monospace" font-size="11">&bull; FORCE ROW LEVEL SECURITY</text>
+              <text x="304" y="118" fill="#98a4b5" font-family="DM Mono, monospace" font-size="11">&bull; KMS AAD + DEK rotation</text>
+              <text x="304" y="138" fill="#98a4b5" font-family="DM Mono, monospace" font-size="11">&bull; Outbox SKIP LOCKED + DLQ</text>
+              <text x="304" y="162" fill="#5b9cff" font-family="DM Mono, monospace" font-size="10">Non-owner runtime role</text>
+
+              <rect x="558" y="24" width="244" height="156" rx="12" fill="#111620" stroke="#2fd67b" stroke-width="1.5"/>
+              <text x="574" y="50" fill="#2fd67b" font-family="DM Mono, monospace" font-size="11" font-weight="500">DOMAIN 3 &bull; WHISK MARKET</text>
+              <text x="574" y="74" fill="#edf2f7" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">whisk_market</text>
+              <text x="574" y="98" fill="#98a4b5" font-family="DM Mono, monospace" font-size="11">&bull; Standard &amp; V2 pools</text>
+              <text x="574" y="118" fill="#98a4b5" font-family="DM Mono, monospace" font-size="11">&bull; Deterministic quotes</text>
+              <text x="574" y="138" fill="#98a4b5" font-family="DM Mono, monospace" font-size="11">&bull; Launchpad metadata</text>
+              <text x="574" y="162" fill="#2fd67b" font-family="DM Mono, monospace" font-size="10">Zero cross-DB SQL / 2PC</text>
+            </svg>
+            <div class="diagram-caption">Figure 3: Strict database isolation with narrow APIs and transactional outbox relays (zero shared credentials).</div>
+          </div>
+
+          <h2 id="sec-hardening">2. Runtime &amp; Protocol Defenses</h2>
+          <ul>
+            <li><strong>Header Smuggling Protection:</strong> Duplicate raw <code>Host</code> headers and duplicate or cross-site <code>Sec-Fetch-Site</code> headers are rejected with <code>403</code> across gateway ops, agent, pairing, and OAuth session endpoints.</li>
+            <li><strong>Bounded <code>413</code> Safe-Drain:</strong> Oversized payloads return <code>413</code> JSON headers immediately and drain in-flight request chunks up to a <code>2 MiB</code> / <code>250 ms</code> cap before closing, preventing loopback socket resets without hanging.</li>
+            <li><strong>Nested JSON Log Redaction:</strong> Brace-and-array scanner strips secrets inside logs and error payloads (including nested <code>gatewayResponse</code>, <code>signedEnvelope</code>, <code>x-companion-attestation</code>, <code>refresh_token</code>, <code>code_verifier</code>, and <code>csrf_token</code>).</li>
+            <li><strong>Explicit Timeouts &amp; Env Hygiene:</strong> <code>requestTimeout = 30_000</code>, <code>headersTimeout = 10_000</code>, <code>keepAliveTimeout = 5_000</code>, and <code>NODE_OPTIONS</code> banned from runtime config overrides.</li>
+          </ul>
+        </article>
+
+        <!-- PAGE 07: FAQ & ROADMAP -->
+        <article class="doc-page" id="page-faq" data-title="FAQ & Roadmap" hidden>
+          <div class="eyebrow">07 &bull; FAQ &amp; ROADMAP</div>
+          <h1>FAQ &amp; Roadmap</h1>
+          <p class="lead">Plain answers for everyday users plus an honest status map of what is live today versus what waits on upstream milestones.</p>
+
+          <h2 id="faq-q">1. Everyday Questions</h2>
+          <div class="card" style="margin-bottom:12px;">
+            <h4>Can HAW Wallet or an AI assistant ever see my seed phrase?</h4>
+            <p>No. Mnemonics, passwords, and ML-DSA-44 private keys remain encrypted in your browser IndexedDB and Rust/WASM memory. Connected AI assistants only get read-only tools unless you explicitly authorize future upgrades.</p>
+          </div>
+          <div class="card" style="margin-bottom:12px;">
+            <h4>What if my connection drops after I click Confirm?</h4>
+            <p>The gateway locks the attempt in a recovery state (<code>RECOVERY_REQUIRED</code> / <code>uncertain</code>) so you can inspect its true status on Retium RPC instead of accidentally sending the same coins twice.</p>
+          </div>
+          <div class="card" style="margin-bottom:18px;">
+            <h4>Why are balances and pools checked against <code>rpc.retium.org</code>?</h4>
+            <p>Retium RPC is treated as the single source of truth for account state, nonces, and <code>HardFinal</code> settlement, so stale local caches never mislead you.</p>
+          </div>
+
+          <h2 id="faq-roadmap">2. Verified Status vs. Upcoming Milestones</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Milestone</th><th>Status</th><th>Details</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Local Vault + Gateway + Whisk + Deploy</strong></td><td><span class="badge live">Verified Live</span></td><td>All core wallet, Safehouse, Whisk Swap/LP/Lock, and Contract Deploy flows settled <code>HardFinal</code> on Chain ID 3</td></tr>
+                <tr><td><strong>Read-Only AI &amp; OAuth 2.1 MCP + PG17</strong></td><td><span class="badge live">Verified Pass</span></td><td>5 read-only tools, OAuth 2.1 PKCE, Docker PG17 RLS + KMS + PITR drills passing cleanly</td></tr>
+                <tr><td><strong>Whisk Claims Live Execution</strong></td><td><span class="badge">Pending Account</span></td><td>Needs an eligible testnet account with <code>due &gt; 0</code> credit, V2 holder rewards, or eligible Community NFT</td></tr>
+                <tr><td><strong>Upstream <code>D5</code> &amp; <code>Channel B</code></strong></td><td><span class="badge">Blocked Upstream</span></td><td><code>Channel B</code> autonomous signing stays disabled until Retium ships <code>(sender, nonce) -&gt; tx_id</code> &amp; signed freshness</td></tr>
+                <tr><td><strong>Public HTTPS Hosting &amp; Mainnet</strong></td><td><span class="badge">Planned</span></td><td>Cloud VPS + KMS hosting (<code>Step 8</code>) and Mainnet go-live wait on owner release and Retium Mainnet</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <nav class="pager" aria-label="Chapter pagination">
+          <button class="pager-btn prev" id="prevBtn" type="button">
+            <span class="pager-dir">&larr; Previous</span>
+            <span class="pager-name" id="prevLabel"></span>
+          </button>
+          <button class="pager-btn next" id="nextBtn" type="button">
+            <span class="pager-dir">Next &rarr;</span>
+            <span class="pager-name" id="nextLabel"></span>
+          </button>
+        </nav>
+      </div>
+    </main>
+
+    <aside class="toc-rail" aria-label="On this page">
+      <div class="toc-title">On this page</div>
+      <div id="tocList"></div>
+    </aside>
+  </div>
+
+  <script>
+    (() => {
+      const ORDER = [
+        "overview",
+        "whitepaper",
+        "getting-started",
+        "core-features",
+        "whisk",
+        "ai-mcp",
+        "architecture",
+        "faq"
+      ];
+      let activeId = "overview";
+
+      const pages = new Map();
+      ORDER.forEach((id) => {
+        const el = document.getElementById("page-" + id);
+        if (el) pages.set(id, el);
+      });
+
+      const navButtons = Array.from(document.querySelectorAll(".nav-item[data-page]"));
+      const tocList = document.getElementById("tocList");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const prevLabel = document.getElementById("prevLabel");
+      const nextLabel = document.getElementById("nextLabel");
+      const searchInput = document.getElementById("searchInput");
+      const searchStatus = document.getElementById("searchStatus");
+      const sidebar = document.getElementById("sidebar");
+      const themeToggle = document.getElementById("themeToggle");
+      const progressBar = document.getElementById("progressBar");
+
+      function updateProgress() {
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - window.innerHeight;
+        const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+        progressBar.style.width = pct.toFixed(1) + "%";
+      }
+
+      function rebuildToc(pageEl) {
+        while (tocList.firstChild) tocList.removeChild(tocList.firstChild);
+        const headings = pageEl.querySelectorAll("h2[id]");
+        headings.forEach((h) => {
+          const a = document.createElement("a");
+          a.className = "toc-link";
+          a.href = "#" + h.id;
+          a.textContent = h.textContent || "";
+          tocList.appendChild(a);
+        });
+      }
+
+      function updatePager(id) {
+        const idx = ORDER.indexOf(id);
+        const prevId = idx > 0 ? ORDER[idx - 1] : null;
+        const nextId = idx >= 0 && idx < ORDER.length - 1 ? ORDER[idx + 1] : null;
+        if (prevId && pages.has(prevId)) {
+          prevBtn.hidden = false;
+          prevLabel.textContent = pages.get(prevId).getAttribute("data-title") || prevId;
+          prevBtn.dataset.target = prevId;
+        } else {
+          prevBtn.hidden = true;
+        }
+        if (nextId && pages.has(nextId)) {
+          nextBtn.hidden = false;
+          nextLabel.textContent = pages.get(nextId).getAttribute("data-title") || nextId;
+          nextBtn.dataset.target = nextId;
+        } else {
+          nextBtn.hidden = true;
+        }
+      }
+
+      function showPage(id) {
+        if (!pages.has(id)) id = "overview";
+        activeId = id;
+        searchStatus.hidden = true;
+        pages.forEach((el, key) => {
+          el.hidden = key !== id;
+        });
+        navButtons.forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.page === id);
+        });
+        rebuildToc(pages.get(id));
+        updatePager(id);
+        sidebar.classList.remove("open");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        setTimeout(updateProgress, 60);
+      }
+
+      navButtons.forEach((btn) => {
+        btn.addEventListener("click", () => showPage(btn.dataset.page));
+      });
+      document.getElementById("brandHome").addEventListener("click", () => showPage("overview"));
+      prevBtn.addEventListener("click", () => { if (prevBtn.dataset.target) showPage(prevBtn.dataset.target); });
+      nextBtn.addEventListener("click", () => { if (nextBtn.dataset.target) showPage(nextBtn.dataset.target); });
+      document.getElementById("menuToggle").addEventListener("click", () => sidebar.classList.toggle("open"));
+
+      themeToggle.addEventListener("click", () => {
+        const root = document.documentElement;
+        const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+        root.setAttribute("data-theme", next);
+        themeToggle.textContent = next === "light" ? "Dark mode" : "Light mode";
+      });
+
+      document.querySelectorAll(".copy-btn[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const target = document.getElementById(btn.getAttribute("data-copy"));
+          if (!target) return;
+          try {
+            await navigator.clipboard.writeText(target.textContent || "");
+            const old = btn.textContent;
+            btn.textContent = "Copied";
+            setTimeout(() => { btn.textContent = old; }, 1400);
+          } catch {
+            btn.textContent = "Select manually";
+          }
+        });
+      });
+
+      searchInput.addEventListener("input", () => {
+        const q = searchInput.value.trim().toLowerCase();
+        if (!q) {
+          showPage(activeId);
+          return;
+        }
+        let matches = 0;
+        pages.forEach((el) => {
+          const hit = (el.textContent || "").toLowerCase().includes(q);
+          el.hidden = !hit;
+          if (hit) matches += 1;
+        });
+        while (tocList.firstChild) tocList.removeChild(tocList.firstChild);
+        searchStatus.hidden = false;
+        searchStatus.textContent = matches > 0
+          ? `Showing ${matches} matching chapter(s) for "${searchInput.value.trim()}"`
+          : `No chapters matched "${searchInput.value.trim()}"`;
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "/" && document.activeElement !== searchInput) {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      });
+
+      window.addEventListener("scroll", updateProgress, { passive: true });
+      showPage("overview");
+    })();
+  </script>
+</body>
+</html>
