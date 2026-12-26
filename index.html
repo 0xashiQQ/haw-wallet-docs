@@ -6,58 +6,61 @@
   <title>HAW Wallet — Docs &amp; Whitepaper</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    /* HAW Wallet Brand System: Obsidian Canvas x Volt Lime x Cobalt Signal */
+    /* Preset C1: Mixed Editorial Duotone — Electric Cobalt (#1D5BFF) x Signal Orange (#FF5C1A) */
     :root {
-      --bg: #080a0f;
-      --bg-elev: #0c1017;
-      --bg-card: #111620;
-      --bg-code: #0a0d13;
-      --border: #222a36;
-      --border-strong: #323e50;
-      --text: #edf2f7;
-      --text-muted: #98a4b5;
-      --text-dim: #6e7b8d;
-      --accent: #b9ff3d;
-      --accent-ink: #080a0f;
-      --accent-soft: rgba(185, 255, 61, 0.12);
-      --blue: #5b9cff;
-      --blue-soft: rgba(91, 156, 255, 0.13);
-      --mint: #2fd67b;
-      --mint-soft: rgba(47, 214, 123, 0.13);
-      --amber: #f4c85b;
-      --amber-soft: rgba(244, 200, 91, 0.13);
-      --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-      --radius: 14px;
-      --font-display: "Space Grotesk", "Inter", system-ui, -apple-system, sans-serif;
+      --bg: #0a0d14;
+      --bg-elev: #0e1320;
+      --bg-card: #121827;
+      --bg-code: #080b12;
+      --border: rgba(244, 241, 234, 0.14);
+      --border-strong: rgba(244, 241, 234, 0.30);
+      --text: #f4f1ea;
+      --text-muted: #b6c0d4;
+      --text-dim: #7b89a6;
+      --accent: #ff5c1a;
+      --accent-ink: #0a0d14;
+      --accent-soft: rgba(255, 92, 26, 0.15);
+      --cobalt: #1d5bff;
+      --cobalt-ink: #6ba3ff;
+      --cobalt-soft: rgba(29, 91, 255, 0.18);
+      --mint: #00d65b;
+      --mint-soft: rgba(0, 214, 91, 0.14);
+      --amber: #f5b942;
+      --amber-soft: rgba(245, 185, 66, 0.14);
+      --hard-shadow: 8px 8px 0 var(--cobalt);
+      --hard-shadow-orange: 6px 6px 0 var(--accent);
+      --radius: 12px;
+      --font-display: "Archivo", "Inter", system-ui, sans-serif;
+      --font-serif: "Instrument Serif", Georgia, serif;
       --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-      --font-mono: "DM Mono", "JetBrains Mono", ui-monospace, monospace;
+      --font-mono: "DM Mono", ui-monospace, monospace;
       --sidebar-w: 280px;
       --toc-w: 228px;
       --header-h: 64px;
     }
 
     html[data-theme="light"] {
-      --bg: #f3f6fa;
-      --bg-elev: #ffffff;
+      --bg: #f4f1ea;
+      --bg-elev: #fffdf8;
       --bg-card: #ffffff;
-      --bg-code: #ebf0f7;
-      --border: #d5dde8;
-      --border-strong: #b6c3d4;
-      --text: #0f1724;
-      --text-muted: #4b5668;
-      --text-dim: #6b7688;
-      --accent: #1d5fd6;
-      --accent-ink: #ffffff;
-      --accent-soft: rgba(29, 95, 214, 0.10);
-      --blue: #1d5fd6;
-      --blue-soft: rgba(29, 95, 214, 0.10);
-      --mint: #167943;
-      --mint-soft: rgba(22, 121, 67, 0.10);
-      --amber: #8a5600;
-      --amber-soft: rgba(138, 86, 0, 0.10);
-      --shadow: 0 14px 36px rgba(15, 23, 36, 0.08);
+      --bg-code: #eae5da;
+      --border: rgba(10, 13, 20, 0.16);
+      --border-strong: #0a0d14;
+      --text: #0a0d14;
+      --text-muted: #3c4453;
+      --text-dim: #666f82;
+      --accent: #ff5c1a;
+      --accent-ink: #0a0d14;
+      --accent-soft: rgba(255, 92, 26, 0.13);
+      --cobalt: #1d5bff;
+      --cobalt-ink: #1d5bff;
+      --cobalt-soft: rgba(29, 91, 255, 0.11);
+      --mint: #008c3b;
+      --mint-soft: rgba(0, 214, 91, 0.14);
+      --amber: #966000;
+      --amber-soft: rgba(245, 185, 66, 0.18);
     }
 
     * { box-sizing: border-box; }
@@ -65,8 +68,8 @@
       margin: 0;
       padding: 0;
       background:
-        radial-gradient(circle at 84% 0%, rgba(185, 255, 61, 0.07), transparent 36%),
-        radial-gradient(circle at 12% 18%, rgba(91, 156, 255, 0.07), transparent 40%),
+        radial-gradient(circle at 86% 6%, rgba(255, 92, 26, 0.10), transparent 36%),
+        radial-gradient(circle at 14% 18%, rgba(29, 91, 255, 0.14), transparent 40%),
         var(--bg);
       color: var(--text);
       font-family: var(--font-sans);
@@ -74,16 +77,19 @@
       -webkit-font-smoothing: antialiased;
     }
     html[data-theme="light"], html[data-theme="light"] body {
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 86% 6%, rgba(255, 92, 26, 0.08), transparent 36%),
+        radial-gradient(circle at 14% 18%, rgba(29, 91, 255, 0.08), transparent 40%),
+        var(--bg);
     }
 
-    /* Reading Progress Bar */
+    /* Duotone Progress Bar */
     .progress-bar {
       position: fixed;
       top: 0; left: 0;
-      height: 2px;
+      height: 3px;
       width: 0%;
-      background: linear-gradient(90deg, #b9ff3d, #5b9cff);
+      background: linear-gradient(90deg, #1d5bff, #ff5c1a, #00d65b);
       z-index: 60;
       transition: width 0.1s linear;
     }
@@ -93,9 +99,9 @@
       position: fixed;
       top: 0; left: 0; right: 0;
       height: var(--header-h);
-      background: color-mix(in srgb, var(--bg-elev) 86%, transparent);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--bg-elev) 90%, transparent);
+      backdrop-filter: blur(14px);
+      border-bottom: 2px solid var(--border-strong);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -108,32 +114,31 @@
       align-items: center;
       gap: 12px;
       font-family: var(--font-display);
-      font-weight: 700;
+      font-weight: 900;
       letter-spacing: -0.02em;
       font-size: 16px;
       cursor: pointer;
       white-space: nowrap;
     }
     .brand-mark {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      background: #080a0f;
-      border: 1px solid #252c36;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #0a0d14;
+      border: 2px solid #1d5bff;
       display: grid;
       place-items: center;
-      box-shadow: 0 0 18px rgba(185, 255, 61, 0.18);
+      box-shadow: 3px 3px 0 #ff5c1a;
     }
     .brand-tag {
       font-family: var(--font-mono);
       font-size: 10.5px;
       font-weight: 500;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
-      letter-spacing: 0.04em;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: var(--cobalt);
+      color: #f4f1ea;
+      letter-spacing: 0.06em;
     }
     .topbar-controls {
       display: flex;
@@ -152,16 +157,16 @@
       width: 100%;
       background: var(--bg-card);
       color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 9px;
       padding: 8px 34px 8px 12px;
       font-size: 13px;
       outline: none;
       transition: border-color 0.15s, box-shadow 0.15s;
     }
     .search-input:focus {
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px var(--blue-soft);
+      border-color: var(--accent);
+      box-shadow: 3px 3px 0 var(--cobalt);
     }
     .search-kbd {
       position: absolute;
@@ -179,8 +184,8 @@
     .icon-btn {
       background: var(--bg-card);
       color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 9px;
       padding: 7px 12px;
       font-size: 12px;
       font-weight: 600;
@@ -189,9 +194,9 @@
       align-items: center;
       gap: 6px;
       white-space: nowrap;
-      transition: border-color 0.15s, transform 0.12s;
+      transition: transform 0.12s, box-shadow 0.12s;
     }
-    .icon-btn:hover { border-color: var(--border-strong); }
+    .icon-btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--accent); }
     .menu-toggle { display: none; }
 
     /* Layout Grid */
@@ -208,8 +213,8 @@
       bottom: 0;
       left: 0;
       width: var(--sidebar-w);
-      background: color-mix(in srgb, var(--bg-elev) 94%, transparent);
-      border-right: 1px solid var(--border);
+      background: color-mix(in srgb, var(--bg-elev) 96%, transparent);
+      border-right: 1.5px solid var(--border);
       padding: 22px 14px 28px;
       overflow-y: auto;
       z-index: 30;
@@ -220,7 +225,7 @@
       font-size: 10.5px;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      color: var(--text-dim);
+      color: var(--cobalt-ink);
       padding: 0 10px 8px;
     }
     .nav-item {
@@ -230,30 +235,31 @@
       width: 100%;
       text-align: left;
       background: transparent;
-      border: 1px solid transparent;
+      border: 1.5px solid transparent;
       color: var(--text-muted);
       font-size: 13.5px;
       font-weight: 500;
       padding: 9px 11px;
-      border-radius: 10px;
+      border-radius: 9px;
       cursor: pointer;
       margin-bottom: 3px;
       transition: all 0.14s ease;
     }
     .nav-item:hover {
-      background: color-mix(in srgb, var(--text) 5%, transparent);
+      background: var(--cobalt-soft);
       color: var(--text);
     }
     .nav-item.active {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-color: color-mix(in srgb, var(--accent) 32%, transparent);
-      font-weight: 600;
+      background: var(--accent);
+      color: #0a0d14;
+      border-color: #0a0d14;
+      font-weight: 700;
+      box-shadow: 3px 3px 0 var(--cobalt);
     }
     .nav-num {
       font-family: var(--font-mono);
       font-size: 11px;
-      opacity: 0.78;
+      opacity: 0.85;
       min-width: 20px;
     }
 
@@ -280,14 +286,14 @@
       width: var(--toc-w);
       padding: 30px 18px;
       overflow-y: auto;
-      border-left: 1px solid var(--border);
+      border-left: 1.5px solid var(--border);
     }
     .toc-title {
       font-family: var(--font-mono);
       font-size: 10.5px;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      color: var(--text-dim);
+      color: var(--accent);
       margin-bottom: 12px;
     }
     .toc-link {
@@ -300,47 +306,65 @@
       transition: color 0.14s, border-color 0.14s;
     }
     .toc-link:hover, .toc-link.active {
-      color: var(--accent);
+      color: var(--cobalt-ink);
       border-left-color: var(--accent);
     }
 
     /* Editorial Typography & Cards */
     .eyebrow {
+      display: inline-block;
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.11em;
-      color: var(--blue);
+      letter-spacing: 0.1em;
+      background: var(--cobalt);
+      color: #f4f1ea;
+      padding: 4px 10px;
+      border-radius: 5px;
       font-weight: 500;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     h1 {
       font-family: var(--font-display);
-      font-size: clamp(28px, 4vw, 40px);
-      line-height: 1.12;
+      font-size: clamp(30px, 4.2vw, 44px);
+      line-height: 1.08;
       letter-spacing: -0.03em;
-      margin: 0 0 14px;
-      font-weight: 700;
+      margin: 0 0 16px;
+      font-weight: 900;
+    }
+    .serif-pop {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.12em;
+      background: var(--accent);
+      color: #0a0d14;
+      padding: 0 12px 2px 10px;
+      border-radius: 6px;
+      display: inline-block;
+      line-height: 1;
     }
     .lead {
       font-size: 16.5px;
       color: var(--text-muted);
-      margin: 0 0 26px;
+      margin: 0 0 24px;
       line-height: 1.68;
     }
     h2 {
       font-family: var(--font-display);
-      font-size: 21px;
+      font-size: 22px;
+      font-weight: 800;
       letter-spacing: -0.02em;
       margin: 36px 0 14px;
       padding-bottom: 9px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 2px solid var(--border);
     }
     h3 {
       font-family: var(--font-display);
-      font-size: 16px;
+      font-size: 16.5px;
+      font-weight: 700;
       margin: 22px 0 8px;
-      color: var(--text);
+      color: var(--cobalt-ink);
     }
     p { margin: 0 0 14px; color: var(--text-muted); }
     strong { color: var(--text); }
@@ -352,7 +376,7 @@
       background: var(--bg-code);
       color: var(--text);
       padding: 2px 6px;
-      border-radius: 6px;
+      border-radius: 5px;
       border: 1px solid var(--border);
     }
 
@@ -360,63 +384,57 @@
       position: relative;
       overflow: hidden;
       background:
-        radial-gradient(circle at 92% 12%, rgba(185, 255, 61, 0.16), transparent 44%),
-        radial-gradient(circle at 8% 92%, rgba(91, 156, 255, 0.14), transparent 46%),
+        radial-gradient(circle at 92% 10%, rgba(255, 92, 26, 0.18), transparent 46%),
+        radial-gradient(circle at 6% 90%, rgba(29, 91, 255, 0.22), transparent 50%),
         var(--bg-card);
-      border: 1px solid var(--border-strong);
-      border-radius: 18px;
-      padding: 30px;
-      margin-bottom: 28px;
-      box-shadow: var(--shadow);
-    }
-    html[data-theme="light"] .hero-banner {
-      background:
-        radial-gradient(circle at 92% 12%, rgba(185, 255, 61, 0.25), transparent 44%),
-        radial-gradient(circle at 8% 92%, rgba(29, 95, 214, 0.10), transparent 46%),
-        var(--bg-card);
-    }
-    .hero-highlight {
-      color: var(--accent);
+      border: 2px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 32px;
+      box-shadow: var(--hard-shadow);
     }
     .badge-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 9px;
       margin-top: 16px;
     }
     .badge {
       font-family: var(--font-mono);
       font-size: 11px;
-      padding: 4px 10px;
-      border-radius: 999px;
+      padding: 5px 11px;
+      border-radius: 7px;
       background: var(--bg-code);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
+      border: 1.5px solid var(--border-strong);
+      color: var(--text);
+      font-weight: 500;
     }
-    .badge.live { color: var(--mint); background: var(--mint-soft); border-color: color-mix(in srgb, var(--mint) 36%, transparent); }
-    .badge.pq { color: var(--accent-ink); background: #b9ff3d; border-color: #b9ff3d; font-weight: 500; }
-    html[data-theme="light"] .badge.pq { color: #0f1724; }
-    .badge.cobalt { color: var(--blue); background: var(--blue-soft); border-color: color-mix(in srgb, var(--blue) 36%, transparent); }
+    .badge.pq { background: #ff5c1a; color: #0a0d14; border-color: #0a0d14; font-weight: 700; }
+    .badge.cobalt { background: #1d5bff; color: #f4f1ea; border-color: #1d5bff; }
+    .badge.live { background: #00d65b; color: #0a0d14; border-color: #0a0d14; font-weight: 700; }
 
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
-      margin: 18px 0 26px;
+      margin: 18px 0 28px;
     }
     @media (max-width: 640px) {
       .grid-2 { grid-template-columns: 1fr; }
     }
     .card {
       background: var(--bg-card);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border-strong);
       border-radius: var(--radius);
       padding: 18px 20px;
-      transition: border-color 0.15s, transform 0.15s;
+      transition: transform 0.14s, box-shadow 0.14s;
     }
     .card:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-1px);
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 var(--cobalt);
+    }
+    .card.alt:hover {
+      box-shadow: 5px 5px 0 var(--accent);
     }
     .card-kicker {
       font-family: var(--font-mono);
@@ -425,12 +443,16 @@
       text-transform: uppercase;
       letter-spacing: 0.08em;
       margin-bottom: 7px;
+      font-weight: 500;
     }
-    html[data-theme="light"] .card-kicker { color: #2f6b00; }
+    .card.alt .card-kicker {
+      color: var(--cobalt-ink);
+    }
     .card h4 {
       font-family: var(--font-display);
       margin: 0 0 6px;
-      font-size: 15.5px;
+      font-size: 16px;
+      font-weight: 800;
       color: var(--text);
     }
     .card p { font-size: 13.5px; margin: 0; }
@@ -440,8 +462,8 @@
       border-radius: var(--radius);
       padding: 15px 18px;
       margin: 18px 0;
-      border: 1px solid var(--border);
-      border-left-width: 4px;
+      border: 1.5px solid var(--border-strong);
+      border-left-width: 5px;
       font-size: 14px;
     }
     .callout-title {
@@ -452,19 +474,19 @@
       letter-spacing: 0.08em;
       margin-bottom: 5px;
     }
-    .callout.note { background: var(--blue-soft); border-color: color-mix(in srgb, var(--blue) 35%, transparent); border-left-color: var(--blue); }
-    .callout.note .callout-title { color: var(--blue); }
-    .callout.tip { background: var(--mint-soft); border-color: color-mix(in srgb, var(--mint) 35%, transparent); border-left-color: var(--mint); }
+    .callout.note { background: var(--cobalt-soft); border-left-color: var(--cobalt); }
+    .callout.note .callout-title { color: var(--cobalt-ink); }
+    .callout.tip { background: var(--mint-soft); border-left-color: var(--mint); }
     .callout.tip .callout-title { color: var(--mint); }
-    .callout.warn { background: var(--amber-soft); border-color: color-mix(in srgb, var(--amber) 35%, transparent); border-left-color: var(--amber); }
-    .callout.warn .callout-title { color: var(--amber); }
+    .callout.warn { background: var(--accent-soft); border-left-color: var(--accent); }
+    .callout.warn .callout-title { color: var(--accent); }
     .callout p { margin: 0; }
 
     /* Tables */
     .table-wrap {
       overflow-x: auto;
       margin: 16px 0 24px;
-      border: 1px solid var(--border);
+      border: 2px solid var(--border-strong);
       border-radius: var(--radius);
       background: var(--bg-card);
     }
@@ -484,8 +506,8 @@
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--text-dim);
-      background: var(--bg-elev);
+      color: #f4f1ea;
+      background: #1d5bff;
     }
     tr:last-child td { border-bottom: none; }
     td { color: var(--text-muted); }
@@ -494,7 +516,7 @@
     .code-block {
       position: relative;
       background: var(--bg-code);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border-strong);
       border-radius: var(--radius);
       margin: 14px 0 22px;
       overflow: hidden;
@@ -507,19 +529,20 @@
       border-bottom: 1px solid var(--border);
       font-family: var(--font-mono);
       font-size: 11px;
-      color: var(--text-dim);
+      color: var(--cobalt-ink);
     }
     .copy-btn {
-      background: transparent;
-      color: var(--text-muted);
-      border: 1px solid var(--border);
+      background: var(--accent);
+      color: #0a0d14;
+      border: none;
       border-radius: 6px;
-      padding: 2px 9px;
+      padding: 3px 10px;
       font-size: 11px;
       font-family: var(--font-mono);
+      font-weight: 500;
       cursor: pointer;
     }
-    .copy-btn:hover { color: var(--text); border-color: var(--border-strong); }
+    .copy-btn:hover { opacity: 0.9; }
     pre {
       margin: 0;
       padding: 15px 16px;
@@ -532,18 +555,21 @@
 
     /* SVG Diagram Frames */
     .diagram-box {
-      background: #0b0e14;
-      border: 1px solid var(--border-strong);
-      border-radius: 16px;
+      background: #0a0d14;
+      border: 2px solid #f4f1ea;
+      border-radius: 14px;
       padding: 18px;
-      margin: 18px 0 24px;
+      margin: 18px 0 28px;
       overflow-x: auto;
-      box-shadow: var(--shadow);
+      box-shadow: var(--hard-shadow-orange);
+    }
+    html[data-theme="light"] .diagram-box {
+      border-color: #0a0d14;
     }
     .diagram-caption {
       font-family: var(--font-mono);
       font-size: 11px;
-      color: #8b96a6;
+      color: #b6c0d4;
       margin-top: 10px;
       text-align: center;
     }
@@ -555,29 +581,29 @@
       gap: 14px;
       margin-top: 48px;
       padding-top: 24px;
-      border-top: 1px solid var(--border);
+      border-top: 2px solid var(--border);
     }
     .pager-btn {
       flex: 1;
       background: var(--bg-card);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border-strong);
       border-radius: var(--radius);
       padding: 13px 16px;
       color: var(--text);
       cursor: pointer;
       text-align: left;
-      transition: border-color 0.15s, transform 0.12s;
+      transition: transform 0.12s, box-shadow 0.12s;
     }
     .pager-btn.next { text-align: right; }
-    .pager-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .pager-btn:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--accent); }
     .pager-dir {
       display: block;
       font-family: var(--font-mono);
       font-size: 11px;
-      color: var(--text-dim);
+      color: var(--cobalt-ink);
       margin-bottom: 3px;
     }
-    .pager-name { font-family: var(--font-display); font-weight: 600; font-size: 14.5px; }
+    .pager-name { font-family: var(--font-display); font-weight: 800; font-size: 14.5px; }
 
     .search-status {
       font-family: var(--font-mono);
@@ -585,7 +611,6 @@
       color: var(--accent);
       margin-bottom: 14px;
     }
-    html[data-theme="light"] .search-status { color: var(--blue); }
 
     @media (max-width: 1100px) {
       .toc-rail { display: none; }
@@ -596,7 +621,7 @@
       .sidebar {
         transform: translateX(-100%);
         transition: transform 0.2s ease;
-        box-shadow: var(--shadow);
+        box-shadow: 8px 0 24px rgba(0, 0, 0, 0.45);
       }
       .sidebar.open { transform: translateX(0); }
       .main {
@@ -622,12 +647,13 @@
       <div class="brand" id="brandHome">
         <span class="brand-mark" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 128 128" fill="none">
-            <path d="M28 24H46V54H82V24H100V104H82V72H46V104H28V24Z" fill="#B9FF3D"/>
-            <circle cx="100" cy="24" r="9" fill="#5B9CFF"/>
+            <path d="M28 28H46V56H82V28H100V100H82V72H46V100H28V28Z" fill="#F4F1EA"/>
+            <rect x="82" y="28" width="18" height="28" fill="#FF5C1A"/>
+            <rect x="28" y="72" width="18" height="28" fill="#1D5BFF"/>
           </svg>
         </span>
         <span>HAW WALLET</span>
-        <span class="brand-tag">DOCS + WHITEPAPER</span>
+        <span class="brand-tag">ISSUE 01 &bull; DOCS</span>
       </div>
     </div>
     <div class="topbar-controls">
@@ -635,7 +661,7 @@
         <input class="search-input" id="searchInput" type="search" placeholder="Search docs, features, security..." aria-label="Search documentation" />
         <span class="search-kbd">/</span>
       </div>
-      <button class="icon-btn" id="themeToggle" type="button">Light mode</button>
+      <button class="icon-btn" id="themeToggle" type="button">Chalk mode</button>
     </div>
   </header>
 
@@ -668,14 +694,14 @@
         <article class="doc-page" id="page-overview" data-title="Welcome to HAW Wallet">
           <div class="hero-banner">
             <div class="eyebrow">HAW INFRA &bull; BUILT ON RETIUM (CHAIN ID 3)</div>
-            <h1>Your Keys. Your Coins. <span class="hero-highlight">Post-Quantum</span> Self-Custody + DEX + AI.</h1>
+            <h1>Your Keys. Your Coins. <span class="serif-pop">Post-Quantum</span> Self-Custody + DEX + AI.</h1>
             <p class="lead">HAW Wallet is an independent, non-custodial Web3 wallet, Safehouse converter, Whisk DEX terminal, WebAssembly contract studio, and OAuth 2.1 AI gateway engineered for the Retium blockchain.</p>
             <div class="badge-row">
               <span class="badge pq">ML-DSA-44 (FIPS 204)</span>
               <span class="badge cobalt">OAuth 2.1 PKCE (S256)</span>
+              <span class="badge live">Testnet HardFinal Verified</span>
               <span class="badge">PBKDF2 310k + AES-256-GCM AAD</span>
               <span class="badge">Crash-Safe WAL Ledger</span>
-              <span class="badge live">Testnet HardFinal Verified</span>
             </div>
           </div>
 
@@ -686,12 +712,12 @@
               <h4>Keys Never Leave Your Browser</h4>
               <p>Create 12/24-word wallets or restore encrypted <code>retium.keystore.v1</code> files. Signing runs inside Rust-to-WASM with zero server key custody.</p>
             </div>
-            <div class="card">
+            <div class="card alt">
               <div class="card-kicker">02 &bull; Zero Double-Spend Guessing</div>
               <h4>Crash-Safe Ticket Ledger</h4>
               <p>Two-phase tickets and quarantine states protect you if Wi-Fi drops mid-send, so you verify real <code>HardFinal</code> receipts instead of guessing.</p>
             </div>
-            <div class="card">
+            <div class="card alt">
               <div class="card-kicker">03 &bull; All-In-One On-Chain Desk</div>
               <h4>Transfer, Safehouse, Whisk &amp; Deploy</h4>
               <p>Send <code>RTM</code>, convert <code>RTM &lt;-&gt; RTD</code>, swap and lock LP on Whisk DEX, or deploy compiled <code>.wasm</code> smart contracts from one app.</p>
@@ -707,42 +733,42 @@
           <div class="diagram-box">
             <svg viewBox="0 0 820 264" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HAW Wallet architecture flow diagram">
               <defs>
-                <marker id="arrowLime" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#b9ff3d"/>
+                <marker id="arrowOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#FF5C1A"/>
                 </marker>
                 <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#5b9cff"/>
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D5BFF"/>
                 </marker>
               </defs>
-              <rect x="16" y="24" width="222" height="92" rx="12" fill="#111620" stroke="#b9ff3d" stroke-width="1.6"/>
-              <text x="32" y="52" fill="#b9ff3d" font-family="DM Mono, monospace" font-size="11" font-weight="500">BROWSER TRUST BOUNDARY</text>
-              <text x="32" y="75" fill="#edf2f7" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">Local Vault + Rust WASM</text>
-              <text x="32" y="96" fill="#98a4b5" font-family="DM Mono, monospace" font-size="11">ML-DSA-44 &bull; PBKDF2 310k &bull; GCM</text>
+              <rect x="16" y="24" width="222" height="92" rx="10" fill="#121827" stroke="#FF5C1A" stroke-width="2"/>
+              <text x="32" y="52" fill="#FF5C1A" font-family="DM Mono, monospace" font-size="11" font-weight="500">BROWSER TRUST BOUNDARY</text>
+              <text x="32" y="75" fill="#F4F1EA" font-family="Archivo, sans-serif" font-size="14" font-weight="800">Local Vault + Rust WASM</text>
+              <text x="32" y="96" fill="#B6C0D4" font-family="DM Mono, monospace" font-size="11">ML-DSA-44 &bull; PBKDF2 310k &bull; GCM</text>
 
-              <rect x="296" y="24" width="222" height="92" rx="12" fill="#111620" stroke="#323e50" stroke-width="1.4"/>
-              <text x="312" y="52" fill="#2fd67b" font-family="DM Mono, monospace" font-size="11" font-weight="500">WALLET GATEWAY (:8787)</text>
-              <text x="312" y="75" fill="#edf2f7" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">Tickets &amp; Recovery WAL</text>
-              <text x="312" y="96" fill="#98a4b5" font-family="DM Mono, monospace" font-size="11">Single-use tickets &bull; SQLite/PG</text>
+              <rect x="296" y="24" width="222" height="92" rx="10" fill="#121827" stroke="#F4F1EA" stroke-opacity="0.45" stroke-width="1.6"/>
+              <text x="312" y="52" fill="#00D65B" font-family="DM Mono, monospace" font-size="11" font-weight="500">WALLET GATEWAY (:8787)</text>
+              <text x="312" y="75" fill="#F4F1EA" font-family="Archivo, sans-serif" font-size="14" font-weight="800">Tickets &amp; Recovery WAL</text>
+              <text x="312" y="96" fill="#B6C0D4" font-family="DM Mono, monospace" font-size="11">Single-use tickets &bull; SQLite/PG</text>
 
-              <rect x="576" y="84" width="228" height="92" rx="12" fill="#111620" stroke="#2fd67b" stroke-width="1.6"/>
-              <text x="592" y="112" fill="#2fd67b" font-family="DM Mono, monospace" font-size="11" font-weight="500">SOURCE OF TRUTH</text>
-              <text x="592" y="135" fill="#edf2f7" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">Retium RPC (Chain ID 3)</text>
-              <text x="592" y="156" fill="#98a4b5" font-family="DM Mono, monospace" font-size="11">HardFinal &bull; Safehouse &bull; Whisk</text>
+              <rect x="576" y="84" width="228" height="92" rx="10" fill="#121827" stroke="#00D65B" stroke-width="2"/>
+              <text x="592" y="112" fill="#00D65B" font-family="DM Mono, monospace" font-size="11" font-weight="500">SOURCE OF TRUTH</text>
+              <text x="592" y="135" fill="#F4F1EA" font-family="Archivo, sans-serif" font-size="14" font-weight="800">Retium RPC (Chain ID 3)</text>
+              <text x="592" y="156" fill="#B6C0D4" font-family="DM Mono, monospace" font-size="11">HardFinal &bull; Safehouse &bull; Whisk</text>
 
-              <rect x="16" y="150" width="222" height="88" rx="12" fill="#111620" stroke="#5b9cff" stroke-width="1.4"/>
-              <text x="32" y="178" fill="#5b9cff" font-family="DM Mono, monospace" font-size="11" font-weight="500">EXTERNAL AI CLIENTS</text>
-              <text x="32" y="200" fill="#edf2f7" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">Claude / Cursor / OpenCode</text>
-              <text x="32" y="220" fill="#98a4b5" font-family="DM Mono, monospace" font-size="11">Stdio or Streamable HTTP</text>
+              <rect x="16" y="150" width="222" height="88" rx="10" fill="#121827" stroke="#1D5BFF" stroke-width="2"/>
+              <text x="32" y="178" fill="#6BA3FF" font-family="DM Mono, monospace" font-size="11" font-weight="500">EXTERNAL AI CLIENTS</text>
+              <text x="32" y="200" fill="#F4F1EA" font-family="Archivo, sans-serif" font-size="14" font-weight="800">Claude / Cursor / OpenCode</text>
+              <text x="32" y="220" fill="#B6C0D4" font-family="DM Mono, monospace" font-size="11">Stdio or Streamable HTTP</text>
 
-              <rect x="296" y="150" width="222" height="88" rx="12" fill="#111620" stroke="#5b9cff" stroke-opacity="0.6" stroke-width="1.4"/>
-              <text x="312" y="178" fill="#5b9cff" font-family="DM Mono, monospace" font-size="11" font-weight="500">MCP + AGENT (:8788 / :8790)</text>
-              <text x="312" y="200" fill="#edf2f7" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">OAuth 2.1 Read-Only Proxy</text>
-              <text x="312" y="220" fill="#98a4b5" font-family="DM Mono, monospace" font-size="11">writesEnabled: false (5 tools)</text>
+              <rect x="296" y="150" width="222" height="88" rx="10" fill="#121827" stroke="#1D5BFF" stroke-width="2"/>
+              <text x="312" y="178" fill="#6BA3FF" font-family="DM Mono, monospace" font-size="11" font-weight="500">MCP + AGENT (:8788 / :8790)</text>
+              <text x="312" y="200" fill="#F4F1EA" font-family="Archivo, sans-serif" font-size="14" font-weight="800">OAuth 2.1 Read-Only Proxy</text>
+              <text x="312" y="220" fill="#B6C0D4" font-family="DM Mono, monospace" font-size="11">writesEnabled: false (5 tools)</text>
 
-              <line x1="238" y1="70" x2="294" y2="70" stroke="#b9ff3d" stroke-width="2" marker-end="url(#arrowLime)"/>
-              <line x1="518" y1="78" x2="574" y2="112" stroke="#b9ff3d" stroke-width="2" marker-end="url(#arrowLime)"/>
-              <line x1="238" y1="194" x2="294" y2="194" stroke="#5b9cff" stroke-width="2" marker-end="url(#arrowBlue)"/>
-              <line x1="518" y1="186" x2="574" y2="148" stroke="#5b9cff" stroke-width="2" marker-end="url(#arrowBlue)"/>
+              <line x1="238" y1="70" x2="294" y2="70" stroke="#FF5C1A" stroke-width="2.2" marker-end="url(#arrowOrange)"/>
+              <line x1="518" y1="78" x2="574" y2="112" stroke="#FF5C1A" stroke-width="2.2" marker-end="url(#arrowOrange)"/>
+              <line x1="238" y1="194" x2="294" y2="194" stroke="#1D5BFF" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+              <line x1="518" y1="186" x2="574" y2="148" stroke="#1D5BFF" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
             </svg>
             <div class="diagram-caption">Figure 1: Strict separation between browser-local ML-DSA-44 signing, durable gateway routing, and read-only AI queries.</div>
           </div>
@@ -784,33 +810,33 @@
             <svg viewBox="0 0 800 175" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Transaction durability state diagram">
               <defs>
                 <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#b9ff3d"/>
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#FF5C1A"/>
                 </marker>
               </defs>
-              <rect x="14" y="42" width="150" height="62" rx="10" fill="#111620" stroke="#323e50"/>
-              <text x="89" y="69" text-anchor="middle" fill="#edf2f7" font-family="DM Mono, monospace" font-size="12" font-weight="500">1. PREPARED</text>
-              <text x="89" y="88" text-anchor="middle" fill="#98a4b5" font-family="Inter, sans-serif" font-size="11">Ticket locked in WAL</text>
+              <rect x="14" y="42" width="150" height="62" rx="10" fill="#121827" stroke="#F4F1EA" stroke-opacity="0.45"/>
+              <text x="89" y="69" text-anchor="middle" fill="#F4F1EA" font-family="DM Mono, monospace" font-size="12" font-weight="500">1. PREPARED</text>
+              <text x="89" y="88" text-anchor="middle" fill="#B6C0D4" font-family="Inter, sans-serif" font-size="11">Ticket locked in WAL</text>
 
-              <rect x="206" y="42" width="160" height="62" rx="10" fill="#111620" stroke="#b9ff3d"/>
-              <text x="286" y="69" text-anchor="middle" fill="#b9ff3d" font-family="DM Mono, monospace" font-size="12" font-weight="500">2. LOCAL SIGN</text>
-              <text x="286" y="88" text-anchor="middle" fill="#98a4b5" font-family="Inter, sans-serif" font-size="11">ML-DSA-44 in WASM</text>
+              <rect x="206" y="42" width="160" height="62" rx="10" fill="#121827" stroke="#FF5C1A" stroke-width="2"/>
+              <text x="286" y="69" text-anchor="middle" fill="#FF5C1A" font-family="DM Mono, monospace" font-size="12" font-weight="500">2. LOCAL SIGN</text>
+              <text x="286" y="88" text-anchor="middle" fill="#B6C0D4" font-family="Inter, sans-serif" font-size="11">ML-DSA-44 in WASM</text>
 
-              <rect x="408" y="42" width="160" height="62" rx="10" fill="#111620" stroke="#5b9cff"/>
-              <text x="488" y="69" text-anchor="middle" fill="#5b9cff" font-family="DM Mono, monospace" font-size="12" font-weight="500">3. SUBMITTING</text>
-              <text x="488" y="88" text-anchor="middle" fill="#98a4b5" font-family="Inter, sans-serif" font-size="11">Broadcast to Retium RPC</text>
+              <rect x="408" y="42" width="160" height="62" rx="10" fill="#121827" stroke="#1D5BFF" stroke-width="2"/>
+              <text x="488" y="69" text-anchor="middle" fill="#6BA3FF" font-family="DM Mono, monospace" font-size="12" font-weight="500">3. SUBMITTING</text>
+              <text x="488" y="88" text-anchor="middle" fill="#B6C0D4" font-family="Inter, sans-serif" font-size="11">Broadcast to Retium RPC</text>
 
-              <rect x="614" y="14" width="172" height="52" rx="10" fill="#111620" stroke="#2fd67b"/>
-              <text x="700" y="38" text-anchor="middle" fill="#2fd67b" font-family="DM Mono, monospace" font-size="12" font-weight="500">HardFinal (SETTLED)</text>
-              <text x="700" y="54" text-anchor="middle" fill="#98a4b5" font-family="Inter, sans-serif" font-size="11">Verified on-chain proof</text>
+              <rect x="614" y="14" width="172" height="52" rx="10" fill="#121827" stroke="#00D65B" stroke-width="2"/>
+              <text x="700" y="38" text-anchor="middle" fill="#00D65B" font-family="DM Mono, monospace" font-size="12" font-weight="500">HardFinal (SETTLED)</text>
+              <text x="700" y="54" text-anchor="middle" fill="#B6C0D4" font-family="Inter, sans-serif" font-size="11">Verified on-chain proof</text>
 
-              <rect x="614" y="88" width="172" height="56" rx="10" fill="#111620" stroke="#f4c85b"/>
-              <text x="700" y="113" text-anchor="middle" fill="#f4c85b" font-family="DM Mono, monospace" font-size="12" font-weight="500">RECOVERY_REQUIRED</text>
-              <text x="700" y="131" text-anchor="middle" fill="#98a4b5" font-family="Inter, sans-serif" font-size="11">Quarantined &bull; No auto-expire</text>
+              <rect x="614" y="88" width="172" height="56" rx="10" fill="#121827" stroke="#F5B942" stroke-width="2"/>
+              <text x="700" y="113" text-anchor="middle" fill="#F5B942" font-family="DM Mono, monospace" font-size="12" font-weight="500">RECOVERY_REQUIRED</text>
+              <text x="700" y="131" text-anchor="middle" fill="#B6C0D4" font-family="Inter, sans-serif" font-size="11">Quarantined &bull; No auto-expire</text>
 
-              <line x1="164" y1="73" x2="204" y2="73" stroke="#b9ff3d" stroke-width="1.8" marker-end="url(#arr2)"/>
-              <line x1="366" y1="73" x2="406" y2="73" stroke="#b9ff3d" stroke-width="1.8" marker-end="url(#arr2)"/>
-              <line x1="568" y1="62" x2="612" y2="42" stroke="#b9ff3d" stroke-width="1.8" marker-end="url(#arr2)"/>
-              <line x1="568" y1="84" x2="612" y2="112" stroke="#b9ff3d" stroke-width="1.8" marker-end="url(#arr2)"/>
+              <line x1="164" y1="73" x2="204" y2="73" stroke="#FF5C1A" stroke-width="2" marker-end="url(#arr2)"/>
+              <line x1="366" y1="73" x2="406" y2="73" stroke="#FF5C1A" stroke-width="2" marker-end="url(#arr2)"/>
+              <line x1="568" y1="62" x2="612" y2="42" stroke="#FF5C1A" stroke-width="2" marker-end="url(#arr2)"/>
+              <line x1="568" y1="84" x2="612" y2="112" stroke="#FF5C1A" stroke-width="2" marker-end="url(#arr2)"/>
             </svg>
             <div class="diagram-caption">Figure 2: Two-phase execution with fail-closed quarantine on unattributed timeouts.</div>
           </div>
@@ -917,8 +943,8 @@
           <h2 id="wk-tabs">1. Six Integrated Sectors</h2>
           <div class="grid-2">
             <div class="card"><div class="card-kicker">Sector 01</div><h4>Swap</h4><p>Instant quotes across Standard and V2 pools with strict <code>minimumReceived</code> slippage bounds (<code>0.50 RTM</code> gas).</p></div>
-            <div class="card"><div class="card-kicker">Sector 02</div><h4>Market</h4><p>Explore live pools, reserves, prices, and pool-level activity across Standard and V2 pairs.</p></div>
-            <div class="card"><div class="card-kicker">Sector 03</div><h4>Liquidity + Lock LP</h4><p>Two-step <code>Approve (0.01 RTM)</code> + <code>Add Liquidity (0.50 RTM)</code>, proportional removal, and timed <code>Lock LP</code>.</p></div>
+            <div class="card alt"><div class="card-kicker">Sector 02</div><h4>Market</h4><p>Explore live pools, reserves, prices, and pool-level activity across Standard and V2 pairs.</p></div>
+            <div class="card alt"><div class="card-kicker">Sector 03</div><h4>Liquidity + Lock LP</h4><p>Two-step <code>Approve (0.01 RTM)</code> + <code>Add Liquidity (0.50 RTM)</code>, proportional removal, and timed <code>Lock LP</code>.</p></div>
             <div class="card"><div class="card-kicker">Sector 04-06</div><h4>Deploy, Launch &amp; Claims</h4><p>Create pools, launch V2 holder-reward tokens, and check fee credit, V2 holder due, and Community NFT claims.</p></div>
           </div>
 
@@ -986,35 +1012,35 @@
         <!-- PAGE 06: SECURITY & ARCHITECTURE -->
         <article class="doc-page" id="page-architecture" data-title="Security & System Architecture" hidden>
           <div class="eyebrow">06 &bull; ENGINEERING DEEP DIVE</div>
-          <h1>Security &amp; System Architecture</h1>
+          <h1>Flow Like Water. <span class="serif-pop">Fail Closed.</span></h1>
           <p class="lead">Every boundary is built fail-closed: browser-side cryptography, SQLite WAL crash durability, PostgreSQL RLS tenant isolation, and bounded HTTP guards.</p>
 
           <h2 id="sec-three-db">1. Three-Domain Isolation (<code>ADR-001</code> &amp; <code>ADR-001a</code>)</h2>
           <div class="diagram-box">
             <svg viewBox="0 0 820 210" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-domain PostgreSQL isolation diagram">
-              <rect x="18" y="24" width="244" height="156" rx="12" fill="#111620" stroke="#b9ff3d" stroke-width="1.5"/>
-              <text x="34" y="50" fill="#b9ff3d" font-family="DM Mono, monospace" font-size="11" font-weight="500">DOMAIN 1 &bull; WALLET CORE</text>
-              <text x="34" y="74" fill="#edf2f7" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">wallet_core (SQLite/PG)</text>
-              <text x="34" y="98" fill="#98a4b5" font-family="DM Mono, monospace" font-size="11">&bull; Single-use tickets</text>
-              <text x="34" y="118" fill="#98a4b5" font-family="DM Mono, monospace" font-size="11">&bull; Recovery quarantine</text>
-              <text x="34" y="138" fill="#98a4b5" font-family="DM Mono, monospace" font-size="11">&bull; Gateway sessions</text>
-              <text x="34" y="162" fill="#2fd67b" font-family="DM Mono, monospace" font-size="10">Standalone sovereignty</text>
+              <rect x="18" y="24" width="244" height="156" rx="10" fill="#121827" stroke="#FF5C1A" stroke-width="2"/>
+              <text x="34" y="50" fill="#FF5C1A" font-family="DM Mono, monospace" font-size="11" font-weight="500">DOMAIN 1 &bull; WALLET CORE</text>
+              <text x="34" y="74" fill="#F4F1EA" font-family="Archivo, sans-serif" font-size="14" font-weight="800">wallet_core (SQLite/PG)</text>
+              <text x="34" y="98" fill="#B6C0D4" font-family="DM Mono, monospace" font-size="11">&bull; Single-use tickets</text>
+              <text x="34" y="118" fill="#B6C0D4" font-family="DM Mono, monospace" font-size="11">&bull; Recovery quarantine</text>
+              <text x="34" y="138" fill="#B6C0D4" font-family="DM Mono, monospace" font-size="11">&bull; Gateway sessions</text>
+              <text x="34" y="162" fill="#00D65B" font-family="DM Mono, monospace" font-size="10">Standalone sovereignty</text>
 
-              <rect x="288" y="24" width="244" height="156" rx="12" fill="#111620" stroke="#5b9cff" stroke-width="1.5"/>
-              <text x="304" y="50" fill="#5b9cff" font-family="DM Mono, monospace" font-size="11" font-weight="500">DOMAIN 2 &bull; AGENT PLATFORM</text>
-              <text x="304" y="74" fill="#edf2f7" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">agent_domain (PG17 RLS)</text>
-              <text x="304" y="98" fill="#98a4b5" font-family="DM Mono, monospace" font-size="11">&bull; FORCE ROW LEVEL SECURITY</text>
-              <text x="304" y="118" fill="#98a4b5" font-family="DM Mono, monospace" font-size="11">&bull; KMS AAD + DEK rotation</text>
-              <text x="304" y="138" fill="#98a4b5" font-family="DM Mono, monospace" font-size="11">&bull; Outbox SKIP LOCKED + DLQ</text>
-              <text x="304" y="162" fill="#5b9cff" font-family="DM Mono, monospace" font-size="10">Non-owner runtime role</text>
+              <rect x="288" y="24" width="244" height="156" rx="10" fill="#121827" stroke="#1D5BFF" stroke-width="2"/>
+              <text x="304" y="50" fill="#6BA3FF" font-family="DM Mono, monospace" font-size="11" font-weight="500">DOMAIN 2 &bull; AGENT PLATFORM</text>
+              <text x="304" y="74" fill="#F4F1EA" font-family="Archivo, sans-serif" font-size="14" font-weight="800">agent_domain (PG17 RLS)</text>
+              <text x="304" y="98" fill="#B6C0D4" font-family="DM Mono, monospace" font-size="11">&bull; FORCE ROW LEVEL SECURITY</text>
+              <text x="304" y="118" fill="#B6C0D4" font-family="DM Mono, monospace" font-size="11">&bull; KMS AAD + DEK rotation</text>
+              <text x="304" y="138" fill="#B6C0D4" font-family="DM Mono, monospace" font-size="11">&bull; Outbox SKIP LOCKED + DLQ</text>
+              <text x="304" y="162" fill="#6BA3FF" font-family="DM Mono, monospace" font-size="10">Non-owner runtime role</text>
 
-              <rect x="558" y="24" width="244" height="156" rx="12" fill="#111620" stroke="#2fd67b" stroke-width="1.5"/>
-              <text x="574" y="50" fill="#2fd67b" font-family="DM Mono, monospace" font-size="11" font-weight="500">DOMAIN 3 &bull; WHISK MARKET</text>
-              <text x="574" y="74" fill="#edf2f7" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">whisk_market</text>
-              <text x="574" y="98" fill="#98a4b5" font-family="DM Mono, monospace" font-size="11">&bull; Standard &amp; V2 pools</text>
-              <text x="574" y="118" fill="#98a4b5" font-family="DM Mono, monospace" font-size="11">&bull; Deterministic quotes</text>
-              <text x="574" y="138" fill="#98a4b5" font-family="DM Mono, monospace" font-size="11">&bull; Launchpad metadata</text>
-              <text x="574" y="162" fill="#2fd67b" font-family="DM Mono, monospace" font-size="10">Zero cross-DB SQL / 2PC</text>
+              <rect x="558" y="24" width="244" height="156" rx="10" fill="#121827" stroke="#00D65B" stroke-width="2"/>
+              <text x="574" y="50" fill="#00D65B" font-family="DM Mono, monospace" font-size="11" font-weight="500">DOMAIN 3 &bull; WHISK MARKET</text>
+              <text x="574" y="74" fill="#F4F1EA" font-family="Archivo, sans-serif" font-size="14" font-weight="800">whisk_market</text>
+              <text x="574" y="98" fill="#B6C0D4" font-family="DM Mono, monospace" font-size="11">&bull; Standard &amp; V2 pools</text>
+              <text x="574" y="118" fill="#B6C0D4" font-family="DM Mono, monospace" font-size="11">&bull; Deterministic quotes</text>
+              <text x="574" y="138" fill="#B6C0D4" font-family="DM Mono, monospace" font-size="11">&bull; Launchpad metadata</text>
+              <text x="574" y="162" fill="#00D65B" font-family="DM Mono, monospace" font-size="10">Zero cross-DB SQL / 2PC</text>
             </svg>
             <div class="diagram-caption">Figure 3: Strict database isolation with narrow APIs and transactional outbox relays (zero shared credentials).</div>
           </div>
@@ -1039,7 +1065,7 @@
             <h4>Can HAW Wallet or an AI assistant ever see my seed phrase?</h4>
             <p>No. Mnemonics, passwords, and ML-DSA-44 private keys remain encrypted in your browser IndexedDB and Rust/WASM memory. Connected AI assistants only get read-only tools unless you explicitly authorize future upgrades.</p>
           </div>
-          <div class="card" style="margin-bottom:12px;">
+          <div class="card alt" style="margin-bottom:12px;">
             <h4>What if my connection drops after I click Confirm?</h4>
             <p>The gateway locks the attempt in a recovery state (<code>RECOVERY_REQUIRED</code> / <code>uncertain</code>) so you can inspect its true status on Retium RPC instead of accidentally sending the same coins twice.</p>
           </div>
@@ -1055,8 +1081,8 @@
               <tbody>
                 <tr><td><strong>Local Vault + Gateway + Whisk + Deploy</strong></td><td><span class="badge live">Verified Live</span></td><td>All core wallet, Safehouse, Whisk Swap/LP/Lock, and Contract Deploy flows settled <code>HardFinal</code> on Chain ID 3</td></tr>
                 <tr><td><strong>Read-Only AI &amp; OAuth 2.1 MCP + PG17</strong></td><td><span class="badge live">Verified Pass</span></td><td>5 read-only tools, OAuth 2.1 PKCE, Docker PG17 RLS + KMS + PITR drills passing cleanly</td></tr>
-                <tr><td><strong>Whisk Claims Live Execution</strong></td><td><span class="badge">Pending Account</span></td><td>Needs an eligible testnet account with <code>due &gt; 0</code> credit, V2 holder rewards, or eligible Community NFT</td></tr>
-                <tr><td><strong>Upstream <code>D5</code> &amp; <code>Channel B</code></strong></td><td><span class="badge">Blocked Upstream</span></td><td><code>Channel B</code> autonomous signing stays disabled until Retium ships <code>(sender, nonce) -&gt; tx_id</code> &amp; signed freshness</td></tr>
+                <tr><td><strong>Whisk Claims Live Execution</strong></td><td><span class="badge cobalt">Pending Account</span></td><td>Needs an eligible testnet account with <code>due &gt; 0</code> credit, V2 holder rewards, or eligible Community NFT</td></tr>
+                <tr><td><strong>Upstream <code>D5</code> &amp; <code>Channel B</code></strong></td><td><span class="badge pq">Blocked Upstream</span></td><td><code>Channel B</code> autonomous signing stays disabled until Retium ships <code>(sender, nonce) -&gt; tx_id</code> &amp; signed freshness</td></tr>
                 <tr><td><strong>Public HTTPS Hosting &amp; Mainnet</strong></td><td><span class="badge">Planned</span></td><td>Cloud VPS + KMS hosting (<code>Step 8</code>) and Mainnet go-live wait on owner release and Retium Mainnet</td></tr>
               </tbody>
             </table>
@@ -1182,7 +1208,7 @@
         const root = document.documentElement;
         const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
         root.setAttribute("data-theme", next);
-        themeToggle.textContent = next === "light" ? "Dark mode" : "Light mode";
+        themeToggle.textContent = next === "light" ? "Ink mode" : "Chalk mode";
       });
 
       document.querySelectorAll(".copy-btn[data-copy]").forEach((btn) => {
