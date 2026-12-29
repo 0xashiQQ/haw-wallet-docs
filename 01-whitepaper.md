@@ -21,7 +21,7 @@ Traditional cryptocurrency wallets treat transaction submission as fire-and-forg
 1. **Browser-Isolated Post-Quantum Cryptography:** All seed derivation and **ML-DSA-44** (FIPS 204) transaction signing execute inside a compiled Rust-to-WebAssembly (`wallet-core`) sandbox, backed by `PBKDF2-SHA256` (`310,000` iterations) and authenticated `AES-256-GCM` encryption in IndexedDB.
 2. **Crash-Safe Transaction Durability:** Every outbound transaction passes through a two-phase Gateway prepare-and-submit pipeline backed by a Write-Ahead Log (WAL) ledger, canonical submission fingerprinting, and fail-closed quarantine states so ambiguous network timeouts never trigger accidental double-spends.
 3. **Unified On-Chain Utility:** Users manage native `RTM`, Retium Dollar (`RTD`) conversions via Safehouse, **Whisk DEX** swaps, liquidity provisioning, LP locking, token launches, and custom WebAssembly smart contract deployments in one demand-loaded application.
-4. **Standards-Based Read-Only AI Connectivity:** AI assistants connect via stdio MCP or **OAuth 2.1 + PKCE (`S256`)** Streamable HTTP (`/mcp`) with strict per-tenant isolation and five read-only tools, while autonomous AI signing (`Channel B`) remains disabled by design until upstream protocol recovery guarantees exist.
+4. **Standards-Based Read-Only AI Connectivity:** AI assistants connect via stdio MCP or **OAuth 2.1 + PKCE (`S256`)** Streamable HTTP (`/mcp`) with strict per-tenant isolation and eight read-only tools, while autonomous AI signing (`Channel B`) remains disabled by design until upstream protocol recovery guarantees exist.
 
 ---
 
@@ -122,7 +122,7 @@ Supports read/write contract method calls (`Call`) and direct `.wasm` smart cont
 
 HAW Wallet treats AI as a **read-only research and quoting co-pilot**, never a key custodian:
 
-- **Five Read-Only Tools:** `wallet_balance`, `token_holdings`, `whisk_pools`, `quote_preview`, and `transaction_status`.
+- **Eight Read-Only Tools:** `wallet_balance`, `token_holdings`, `contract_inspect`, `contract_query`, `whisk_pools`, `quote_preview`, `safehouse_rate`, and `transaction_status`.
 - **Local & Remote Transports:**
   - **Stdio MCP** (`scripts/run-mcp-server.mjs`) for Claude Desktop, Cursor, OpenBot, and OpenCode CLI (stripping `RETIUM_API_KEY` and sensitive env vars).
   - **Streamable HTTP MCP** (`/mcp` on `:8790`) secured with **OAuth 2.1 + PKCE (`S256`)**, RFC 9728/8414 discovery, bounded RFC 7591 registration, audience (`aud`) binding, and HTTP `413` bounded safe-drain protection.
@@ -136,7 +136,7 @@ HAW Wallet treats AI as a **read-only research and quoting co-pilot**, never a k
 | Phase | Scope | Current Status |
 | :--- | :--- | :--- |
 | **Local Wallet, Safehouse & Whisk** | Vault WASM, Gateway WAL, Send, Convert, Whisk Swap/LP/Lock/Deploy, Contract Deploy | **Verified Live (`HardFinal` proofs on Chain ID 3)** |
-| **Read-Only AI & OAuth 2.1 MCP** | 5 read-only tools, OAuth 2.1 PKCE, PG17 RLS + KMS + PITR Docker drills | **Verified (`PASS` across isolated & Docker suites)** |
+| **Read-Only AI & OAuth 2.1 MCP** | 8 read-only tools, PG17-persisted OAuth 2.1 PKCE, live ML-DSA-44 owner proof, external KMS/WORM mode, and PG17 RLS + PITR drills | **Verified (`PASS` across isolated & Docker suites)** |
 | **Whisk `Claims` Live Write** | Live claim execution on an account holding `due > 0` or eligible NFT | **Pending eligible testnet account** |
 | **Upstream `D5` & `Channel B`** | `(sender, nonce) -> tx_id` & signed `observed_at_ms` from Retium RPC team | **Blocked on upstream RPC (`Channel B` off)** |
 | **Production Cloud (`Step 8`) & Mainnet** | Public HTTPS hosting, cloud KMS, and Mainnet chain launch | **Pending owner hosting & Retium Mainnet** |

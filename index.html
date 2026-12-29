@@ -763,7 +763,7 @@
               <rect x="296" y="150" width="222" height="88" rx="10" fill="#121827" stroke="#1D5BFF" stroke-width="2"/>
               <text x="312" y="178" fill="#6BA3FF" font-family="DM Mono, monospace" font-size="11" font-weight="500">MCP + AGENT (:8788 / :8790)</text>
               <text x="312" y="200" fill="#F4F1EA" font-family="Archivo, sans-serif" font-size="14" font-weight="800">OAuth 2.1 Read-Only Proxy</text>
-              <text x="312" y="220" fill="#B6C0D4" font-family="DM Mono, monospace" font-size="11">writesEnabled: false (5 tools)</text>
+              <text x="312" y="220" fill="#B6C0D4" font-family="DM Mono, monospace" font-size="11">writesEnabled: false (8 tools)</text>
 
               <line x1="238" y1="70" x2="294" y2="70" stroke="#FF5C1A" stroke-width="2.2" marker-end="url(#arrowOrange)"/>
               <line x1="518" y1="78" x2="574" y2="112" stroke="#FF5C1A" stroke-width="2.2" marker-end="url(#arrowOrange)"/>
@@ -799,7 +799,7 @@
                 <tr><td><strong>1. Post-Quantum Custody</strong></td><td><strong>ML-DSA-44</strong> (FIPS 204) in Rust/WASM + IndexedDB AES-256-GCM (<code>PBKDF2 310,000</code> rounds + address AAD)</td><td>Private keys stay local in your browser and resist future quantum signature attacks</td></tr>
                 <tr><td><strong>2. Durable Tickets</strong></td><td>Two-phase <code>PREPARED -&gt; SUBMITTING -&gt; SETTLED / RECOVERY_REQUIRED</code> state machine</td><td>Internet drops never cause accidental duplicate sends or silent nonce collisions</td></tr>
                 <tr><td><strong>3. Full On-Chain Suite</strong></td><td>Native <code>RTM</code>, Safehouse <code>RTD</code>, Whisk Swap/LP/Lock/Launch, and <code>.wasm</code> Contract Studio</td><td>Zero app-hopping between transfers, stable conversion, DEX liquidity, and deployment</td></tr>
-                <tr><td><strong>4. Read-Only AI MCP</strong></td><td>5 scoped MCP tools over stdio &amp; OAuth 2.1 PKCE (<code>S256</code>) HTTP with <code>Channel B</code> locked off</td><td>Ask Claude, Cursor, or OpenCode about balances and quotes with zero spending risk</td></tr>
+                <tr><td><strong>4. Read-Only AI MCP</strong></td><td>8 scoped MCP tools over stdio &amp; OAuth 2.1 PKCE (<code>S256</code>) HTTP with <code>Channel B</code> locked off</td><td>Ask Claude, Cursor, or OpenCode about balances and quotes with zero spending risk</td></tr>
               </tbody>
             </table>
           </div>
@@ -964,16 +964,19 @@
           <h1>AI Agent &amp; Read-Only MCP</h1>
           <p class="lead">Let Claude, Cursor, OpenCode, or ChatGPT read your wallet balances, token holdings, Whisk quotes, and transaction status without ever holding signing keys.</p>
 
-          <h2 id="ai-tools">1. Five Scoped Read-Only Tools</h2>
+          <h2 id="ai-tools">1. Eight Scoped Read-Only Tools</h2>
           <div class="table-wrap">
             <table>
               <thead><tr><th>MCP Tool</th><th>Required Scope</th><th>Purpose</th></tr></thead>
               <tbody>
                 <tr><td><code>wallet_balance</code></td><td><code>wallet:read</code></td><td>Returns <code>RTM</code> / <code>RTD</code> balance and nonce for the authorized address</td></tr>
+                <tr><td><code>transaction_status</code></td><td><code>wallet:read</code></td><td>Looks up authoritative finality or quarantine recovery state</td></tr>
                 <tr><td><code>token_holdings</code></td><td><code>tokens:read</code></td><td>Lists RCP-20 token holdings for the pinned address</td></tr>
+                <tr><td><code>contract_inspect</code></td><td><code>tokens:read</code></td><td>Inspects deployed smart contract metadata and interface details</td></tr>
+                <tr><td><code>contract_query</code></td><td><code>tokens:read</code></td><td>Executes read-only smart contract method queries</td></tr>
                 <tr><td><code>whisk_pools</code></td><td><code>market:read</code></td><td>Fetches live Standard and V2 Whisk DEX pools</td></tr>
                 <tr><td><code>quote_preview</code></td><td><code>market:read</code></td><td>Computes deterministic swap output and slippage preview</td></tr>
-                <tr><td><code>transaction_status</code></td><td><code>wallet:read</code></td><td>Looks up authoritative finality or quarantine recovery state</td></tr>
+                <tr><td><code>safehouse_rate</code></td><td><code>market:read</code></td><td>Previews Safehouse <code>RTM &lt;-&gt; RTD</code> conversion rate and fixed gas</td></tr>
               </tbody>
             </table>
           </div>
@@ -1080,7 +1083,7 @@
               <thead><tr><th>Milestone</th><th>Status</th><th>Details</th></tr></thead>
               <tbody>
                 <tr><td><strong>Local Vault + Gateway + Whisk + Deploy</strong></td><td><span class="badge live">Verified Live</span></td><td>All core wallet, Safehouse, Whisk Swap/LP/Lock, and Contract Deploy flows settled <code>HardFinal</code> on Chain ID 3</td></tr>
-                <tr><td><strong>Read-Only AI &amp; OAuth 2.1 MCP + PG17</strong></td><td><span class="badge live">Verified Pass</span></td><td>5 read-only tools, OAuth 2.1 PKCE, Docker PG17 RLS + KMS + PITR drills passing cleanly</td></tr>
+                <tr><td><strong>Read-Only AI &amp; OAuth 2.1 MCP + PG17</strong></td><td><span class="badge live">Verified Pass</span></td><td>8 read-only tools, PG17-persisted OAuth 2.1 PKCE, live ML-DSA-44 owner proof, external KMS/WORM mode, and 251 Gate C invariants passing</td></tr>
                 <tr><td><strong>GitHub Repository Backup</strong></td><td><span class="badge live">Completed</span></td><td>Private repositories pushed to GitHub (<code>0xashiQQ/haw-wallet</code> &amp; <code>0xashiQQ/haw-wallet-agent</code>)</td></tr>
                 <tr><td><strong>Whisk Claims Live Execution</strong></td><td><span class="badge cobalt">Pending Account</span></td><td>Needs an eligible testnet account with <code>due &gt; 0</code> credit, V2 holder rewards, or eligible Community NFT</td></tr>
                 <tr><td><strong>Upstream <code>D5</code> &amp; <code>Channel B</code></strong></td><td><span class="badge pq">Blocked Upstream</span></td><td><code>Channel B</code> autonomous signing stays disabled until Retium ships <code>(sender, nonce) -&gt; tx_id</code> &amp; signed freshness</td></tr>

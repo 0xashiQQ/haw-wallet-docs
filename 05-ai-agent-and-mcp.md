@@ -13,17 +13,20 @@ By design, HAW Wallet separates **AI observation** from **human transaction sign
 
 ---
 
-## 2. Five Exposed Read-Only MCP Tools
+## 2. Eight Exposed Read-Only MCP Tools
 
-Both the local **stdio** bridge and the **Streamable HTTP** MCP server expose exactly five audited read-only tools:
+Both the local **stdio** bridge and the **Streamable HTTP** MCP server expose exactly eight audited read-only tools:
 
-| Tool Name | What It Returns |
-| :--- | :--- |
-| `wallet_balance` | Live `RTM` / `RTD` balance and current nonce for the pinned `rete...` address |
-| `token_holdings` | RCP-20 contract token balances for the pinned wallet address |
-| `whisk_pools` | Live Standard and V2 Whisk DEX pools (`(standard\|v2):<tokenId>`) |
-| `quote_preview` | Read-only swap output and `minimumReceived` estimate (defaults to `RTD` if omitted) |
-| `transaction_status` | Authoritative transaction/recovery lookup (`UNKNOWN_TIMEOUT` / `BLOCKED_EXTERNAL_ACTIVITY_UNVERIFIABLE` on unverified txs) |
+| Tool Name | Required Scope | What It Returns |
+| :--- | :--- | :--- |
+| `wallet_balance` | `wallet:read` | Live `RTM` / `RTD` balance and current nonce for the pinned `rete...` address |
+| `transaction_status` | `wallet:read` | Authoritative transaction/recovery lookup (`UNKNOWN_TIMEOUT` / `BLOCKED_EXTERNAL_ACTIVITY_UNVERIFIABLE` on unverified txs) |
+| `token_holdings` | `tokens:read` | RCP-20 contract token balances for the pinned wallet address |
+| `contract_inspect` | `tokens:read` | Deployed contract metadata and ABI/interface summary |
+| `contract_query` | `tokens:read` | Read-only contract method query output |
+| `whisk_pools` | `market:read` | Live Standard and V2 Whisk DEX pools (`(standard\|v2):<tokenId>`) |
+| `quote_preview` | `market:read` | Read-only swap output and `minimumReceived` estimate (defaults to `RTD` if omitted) |
+| `safehouse_rate` | `market:read` | Authoritative Safehouse `RTM <-> RTD` conversion quote and fixed gas preview |
 
 ---
 
@@ -81,5 +84,6 @@ For remote or HTTP-based MCP connectors (such as Claude Code `--transport http`,
 
 - **Discovery:** `GET /.well-known/oauth-protected-resource` (RFC 9728) and `GET /.well-known/oauth-authorization-server` (RFC 8414).
 - **Dynamic Client Registration:** `POST /oauth/register` (RFC 7591), restricted strictly to `S256` PKCE public clients and allowlisted HTTPS or loopback redirect URIs.
-- **Scoped Consent & Token Lifecycle:** `GET /oauth/authorize`, `POST /oauth/authorize/approve` (explicit `scopes` required), `POST /oauth/token` (`aud` resource binding + refresh-token rotation with replay tombstones), `POST /oauth/revoke`, and `GET /oauth/sessions` / `POST /oauth/sessions/revoke`.
+- **Scoped Consent & Token Lifecycle:** `GET /oauth/authorize`, `POST /oauth/authorize/approve` (explicit `scopes` required), `POST /oauth/token` (`aud` resource binding + refresh-token rotation with replay tombstones), `POST /oauth/revoke`, and `GET /oauth/sessions` / `POST /oauth/sessions/revoke` backed by PostgreSQL 17 persistence (`PgOAuthStore`) and live **ML-DSA-44** owner proof verification.
+- **Mode B Production Guards:** Production mode fails closed without external KMS/WORM endpoints, validates rotated key hashes against `RETIUM_READ_RPC_URL`, and propagates transient `40001` database contention as HTTP `503` (`Retry-After: 1`).
 - **Stage D Scope Gate:** Every `tools/call` request verifies that the bearer token carries the exact required scope (`wallet:read`, `tokens:read`, or `market:read`) before reaching the MCP tool handler.
