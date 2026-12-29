@@ -29,7 +29,7 @@ AI assistants (Claude, Cursor, OpenCode, ChatGPT) can read your balances, tokens
 | **Core Wallet & Local Vault (WASM)** | **Completed & Audited** | 12/24-word BIP-39, `retium.keystore.v1` restore, multi-account, `PBKDF2 310k` + `AES-256-GCM AAD`, ML-DSA-44 signing |
 | **Live Testnet Transactions (`HardFinal`)** | **Verified Live** | Send `RTM`, Safehouse `RTM <-> RTD`, Whisk Swap, Add LP, Lock LP, and Contract Deploy (`0.50 RTM` floor) all settled `HardFinal` on `Chain ID 3` |
 | **Read-Only AI & OAuth 2.1 MCP** | **Completed & Audited** | 8 read-only tools, stdio + Streamable HTTP `/mcp`, OAuth 2.1 PKCE `S256` (PG17 persisted), live ML-DSA-44 owner proof, external KMS/WORM mode, and 251 Gate C invariants |
-| **GitHub Repository Backup** | **Completed** | Private repositories pushed to GitHub (`0xashiQQ/haw-wallet` @ `82441fd`, `0xashiQQ/haw-wallet-agent` @ `fb650e3`) |
+| **GitHub Repository Backup** | **Completed** | Private repositories pushed to GitHub (`0xashiQQ/haw-wallet` @ `82441fd`, `0xashiQQ/haw-wallet-agent` @ `b9a5832`) |
 | **Whisk `Claims` Live Write** | **Pending Eligible Wallet** | Requires a testnet account holding `due > 0` fee credit, V2 `holder_due`, or an eligible Community NFT |
 | **Retium `D5` Upstream & `Channel B`** | **Externally Blocked** | Waiting on Retium RPC `(sender, nonce) -> tx_id` lookup and signed `observed_at_ms` before any owner-approved `Channel B` activation |
 | **Public HTTPS Cloud Hosting (`Step 8`)** | **Planned** | VPS/cloud deployment with TLS + cloud KMS for remote ChatGPT/Claude Web MCP connectors |
