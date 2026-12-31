@@ -891,6 +891,13 @@
             <li><strong>5-Minute Idle Lock:</strong> Frees the WASM <code>WalletKey</code> pointer (<code>key.free()</code>) and clears transient buffers automatically after inactivity.</li>
             <li><strong>Cross-Tab Sync:</strong> Locking one browser tab locks all open tabs on the same origin via <code>BroadcastChannel</code> and cancels stale in-flight signing handles.</li>
           </ul>
+
+          <h2 id="gs-extension">5. Browser Extension (<code>v0.1.11</code> &mdash; Chromium &amp; Firefox MV3)</h2>
+          <ul>
+            <li><strong>Popup &amp; Side Panel:</strong> Run in the compact <code>400&times;600</code> popup or pop out to the persistent icon-only Side Panel alongside any dApp tab.</li>
+            <li><strong>Local Relay (<code>haw-relay</code>):</strong> Routes RPC reads and signed broadcasts over <code>127.0.0.1</code> while keeping all ML-DSA-44 keys strictly inside extension WASM/storage.</li>
+            <li><strong>dApp Bridge (<code>window.retium</code>):</strong> Handles <code>retium_requestAccounts</code> and transaction signing with explicit <code>approval.html</code> origin prompts and live one-click <strong>Disconnect</strong>.</li>
+          </ul>
         </article>
 
         <!-- PAGE 03: CORE FEATURES -->
@@ -1083,6 +1090,7 @@
               <thead><tr><th>Milestone</th><th>Status</th><th>Details</th></tr></thead>
               <tbody>
                 <tr><td><strong>Local Vault + Gateway + Whisk + Deploy</strong></td><td><span class="badge live">Verified Live</span></td><td>All core wallet, Safehouse, Whisk Swap/LP/Lock, and Contract Deploy flows settled <code>HardFinal</code> on Chain ID 3</td></tr>
+                <tr><td><strong>Browser Extension (<code>v0.1.11</code> MV3)</strong></td><td><span class="badge live">Verified Pass</span></td><td>Chromium &amp; Firefox MV3 Popup + Side Panel, <code>window.retium</code> dApp bridge, <code>haw-relay</code>, and live isolated Chromium QA passing</td></tr>
                 <tr><td><strong>Read-Only AI &amp; OAuth 2.1 MCP + PG17</strong></td><td><span class="badge live">Verified Pass</span></td><td>8 read-only tools, PG17-persisted OAuth 2.1 PKCE, live ML-DSA-44 owner proof, external KMS/WORM mode, and 251 Gate C invariants passing</td></tr>
                 <tr><td><strong>GitHub Repository Backup</strong></td><td><span class="badge live">Completed</span></td><td>Private repositories pushed to GitHub (<code>0xashiQQ/haw-wallet</code> &amp; <code>0xashiQQ/haw-wallet-agent</code>)</td></tr>
                 <tr><td><strong>Whisk Claims Live Execution</strong></td><td><span class="badge cobalt">Pending Account</span></td><td>Needs an eligible testnet account with <code>due &gt; 0</code> credit, V2 holder rewards, or eligible Community NFT</td></tr>

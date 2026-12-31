@@ -59,3 +59,14 @@ Switching tabs between recovery phrase and keystore import automatically clears 
   - All open browser tabs on the same origin lock simultaneously via `BroadcastChannel`.
   - In-flight signing steps reject stale sessions safely so nothing signs after lock.
 - **Keystore Backup:** Always export a `retium.keystore.v1` JSON backup from **Settings** and store it safely alongside your written recovery phrase.
+
+---
+
+## 5. Browser Extension (`v0.1.11` — Chromium & Firefox MV3)
+
+HAW Wallet also ships as a standalone Manifest V3 browser extension (`dist-extension-chromium.zip` and `dist-extension-firefox.xpi`):
+
+- **Popup & Icon-Only Side Panel:** Use the `400×600` extension popup or pop out into the persistent Side Panel (`>= 420px`) without interrupting your active dApp tab.
+- **Local Relay (`haw-relay`):** Connects over `127.0.0.1` (`:8788` default) for Retium RPC balance, nonce, finality polling, and signed-transaction broadcast. Private keys and mnemonics never leave the extension's local WASM/storage boundary.
+- **dApp Bridge (`window.retium`):** Exposes `retium_requestAccounts` and transaction signing via explicit `approval.html` origin and payload review prompts.
+- **Live Connected dApps:** Newly approved origins appear immediately across open Popup and Side Panel views and can be revoked anytime with one-click **Disconnect**.
